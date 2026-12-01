@@ -6,7 +6,7 @@ import { checkFunctionalList, checkList } from "./schema.js";
 
 export const getListMarkdown = (
   list: ListComponentOptions | FunctionalListComponentOptions,
-  { location = "", urlConverter = () => null }: MarkdownOptions = {},
+  { location = "", urlConverter = (): null => null }: MarkdownOptions = {},
 ): string => {
   if (list.tag === "list") checkList(list, location);
   else checkFunctionalList(list, location);

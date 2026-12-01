@@ -75,7 +75,7 @@ const createSkippingConverter = (): {
 
   return {
     convert: (data, filePath) => (skipped.has(filePath) ? null : data),
-    skip: (filePath) => {
+    skip: (filePath): void => {
       skipped.add(filePath);
     },
   };

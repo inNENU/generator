@@ -156,7 +156,7 @@ const createIntegerTags = (filePath: string): ScalarTag[] => [
   {
     tag: "tag:yaml.org,2002:int",
     default: false,
-    resolve: (source: string) => {
+    resolve: (source: string): number => {
       if (!jsonExplicitIntegerPattern.test(source))
         throw new Error("cannot resolve a node with !<tag:yaml.org,2002:int> explicit tag");
 
@@ -174,7 +174,7 @@ const createIntegerTags = (filePath: string): ScalarTag[] => [
     tag: "tag:yaml.org,2002:int",
     default: true,
     test: jsonImplicitIntegerPattern,
-    resolve: (source: string) => {
+    resolve: (source: string): number | string => {
       const value = Math.trunc(Number(source));
 
       // 隐式超范围整数按字符串保留（与旧版 js-yaml 一致），不打印精度告警
@@ -223,7 +223,7 @@ const createJsonScalarTags = (): ScalarTag[] => [
   {
     tag: "tag:yaml.org,2002:bool",
     default: false,
-    resolve: (source: string) => {
+    resolve: (source: string): boolean => {
       if (source === "true") return true;
       if (source === "false") return false;
 
@@ -239,7 +239,7 @@ const createJsonScalarTags = (): ScalarTag[] => [
   {
     tag: "tag:yaml.org,2002:null",
     default: false,
-    resolve: (source: string) => {
+    resolve: (source: string): null => {
       if (source === "" || source === "null") return null;
 
       throw new Error("cannot resolve a node with !<tag:yaml.org,2002:null> explicit tag");
@@ -254,7 +254,7 @@ const createJsonScalarTags = (): ScalarTag[] => [
   {
     tag: "tag:yaml.org,2002:float",
     default: false,
-    resolve: (source: string) => {
+    resolve: (source: string): number => {
       if (!jsonExplicitFloatPattern.test(source))
         throw new Error("cannot resolve a node with !<tag:yaml.org,2002:float> explicit tag");
 
@@ -272,7 +272,7 @@ const createJsonScalarTags = (): ScalarTag[] => [
     tag: "tag:yaml.org,2002:float",
     default: true,
     test: jsonImplicitFloatPattern,
-    resolve: (source: string) => {
+    resolve: (source: string): number | string => {
       const value = Number(source);
 
       // 隐式超范围浮点按字符串保留（与旧版 js-yaml 一致）
