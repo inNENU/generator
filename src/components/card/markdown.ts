@@ -57,7 +57,7 @@ const getCardLink = (
 
 export const getCardMarkdown = (
   card: CardComponentOptions,
-  { location = "", urlConverter = () => null }: MarkdownOptions = {},
+  { location = "", urlConverter = (): null => null }: MarkdownOptions = {},
 ): string => {
   if (card.env && !card.env.includes("web")) return "";
 

@@ -6,7 +6,7 @@ import { checkGrid } from "./schema.js";
 
 export const getGridMarkdown = (
   grid: GridComponentOptions,
-  { location = "", urlConverter = () => null }: MarkdownOptions = {},
+  { location = "", urlConverter = (): null => null }: MarkdownOptions = {},
 ): string => {
   if (grid.env && !grid.env.includes("web")) return "";
 

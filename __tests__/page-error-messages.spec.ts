@@ -108,7 +108,8 @@ describe.each(pipelines)("$name 错误文案", ({ run }) => {
       expect(err).toBeInstanceOf(ValidationError);
       expect(err.message).toContain(`${location} 页面配置校验失败`);
       expect(err.message).not.toContain("页面内容校验失败");
-      expect((err as ValidationError).issues.length).toBeGreaterThan(0);
+      // 经 unknown 中转：直接断言为子类会被 oxlint 的 no-unsafe-class-instance-assignment 拦下
+      expect((err as unknown as ValidationError).issues.length).toBeGreaterThan(0);
     } finally {
       errorSpy.mockRestore();
     }
