@@ -71,8 +71,27 @@ describe("标题换行防护", () => {
       expect(normalizeInlineText("咨询 电话")).toBe("咨询 电话");
     });
 
+    it("应该把连续换行压缩为单个空格", () => {
+      expect(normalizeInlineText("a\n\nb")).toBe("a b");
+      expect(normalizeInlineText("a\r\n\r\n\r\nb")).toBe("a b");
+      expect(normalizeInlineText("a \n \t\n b")).toBe("a b");
+    });
+
+    it("应该只处理换行两侧的空白，不合并段内空白", () => {
+      expect(normalizeInlineText("a\tb\t\tc\n\td\te")).toBe("a\tb\t\tc d\te");
+    });
+
     it("应该保留不含换行的空白标题，避免改变既有输出", () => {
       expect(normalizeInlineText(" ")).toBe(" ");
+    });
+
+    it("应该在长制表符串上保持线性耗时", () => {
+      // 旧实现 `/\\s*(?:\\r\\n?|\\n)\\s*/gu` 在该输入上为二次复杂度；这里给足余量，只拦截明显的退化
+      const content = `${"\t".repeat(20000)}x\nend`;
+      const start = performance.now();
+
+      expect(normalizeInlineText(content)).toBe("x end");
+      expect(performance.now() - start).toBeLessThan(200);
     });
   });
 
