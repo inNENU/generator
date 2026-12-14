@@ -26,8 +26,8 @@ export interface TraversalState {
  *
  * 使用 code unit 顺序而不是 `localeCompare`，避免不同系统语言环境产生不同排序结果。
  *
- * @param a 文件名 a
- * @param b 文件名 b
+ * @param a - 文件名 a
+ * @param b - 文件名 b
  * @returns 负数表示 a 在前，正数表示 b 在前，0 表示相同
  */
 export const compareFileName = (a: string, b: string): number => {
@@ -40,7 +40,7 @@ export const compareFileName = (a: string, b: string): number => {
 /**
  * 按文件名对目录项排序
  *
- * @param entries 目录项
+ * @param entries - 目录项
  * @returns 排序后的新数组
  */
 export const sortDirEntries = (entries: Dirent[]): Dirent[] =>
@@ -49,7 +49,7 @@ export const sortDirEntries = (entries: Dirent[]): Dirent[] =>
 /**
  * 读取并按文件名排序的目录项
  *
- * @param directory 目录路径
+ * @param directory - 目录路径
  * @returns 排序后的目录项
  */
 export const readSortedDir = (directory: string): Dirent[] =>
@@ -58,7 +58,7 @@ export const readSortedDir = (directory: string): Dirent[] =>
 /**
  * 规范化扩展名过滤条件
  *
- * @param ext 扩展名（不含 `.`）或扩展名列表，为空时不限制扩展名
+ * @param ext - 扩展名（不含 `.`）或扩展名列表，为空时不限制扩展名
  * @returns 带 `.` 的扩展名后缀列表
  */
 export const getExtensionSuffixes = (ext?: FileExtension): string[] => {
@@ -74,8 +74,8 @@ export const getExtensionSuffixes = (ext?: FileExtension): string[] => {
  *
  * 扩展名区分大小写，与现有 `.yml` / `.json` 行为保持一致。
  *
- * @param fileName 文件名
- * @param suffixes 带 `.` 的扩展名后缀列表，为空时匹配所有文件
+ * @param fileName - 文件名
+ * @param suffixes - 带 `.` 的扩展名后缀列表，为空时匹配所有文件
  * @returns 是否匹配
  */
 export const matchesExtension = (fileName: string, suffixes: readonly string[]): boolean =>
@@ -86,8 +86,8 @@ export const matchesExtension = (fileName: string, suffixes: readonly string[]):
  *
  * 使用 `path.relative` 判断，兼容不同平台的分隔符与盘符；目标与目录相同时视为位于目录内。
  *
- * @param directory 目录的 realpath
- * @param target 目标的 realpath
+ * @param directory - 目录的 realpath
+ * @param target - 目标的 realpath
  * @returns 是否位于目录内
  */
 export const isPathInside = (directory: string, target: string): boolean => {
@@ -106,8 +106,8 @@ export const isPathInside = (directory: string, target: string): boolean => {
  *
  * 只接受指向普通文件、且目标 realpath 位于源目录内的链接；失效链接、目录链接与越界链接都返回 `undefined`。
  *
- * @param itemPath 符号链接路径
- * @param rootReal 源目录的 realpath
+ * @param itemPath - 符号链接路径
+ * @param rootReal - 源目录的 realpath
  * @returns 目标的 realpath，不可用时返回 `undefined`
  */
 export const resolveFileSymlink = (itemPath: string, rootReal: string): string | undefined => {
@@ -138,8 +138,8 @@ export const resolveFileSymlink = (itemPath: string, rootReal: string): string |
  *
  * 用于让真实文件优先于指向它的符号链接：同一份内容只按真实路径枚举一次，避免输出路径取决于链接名与排序的巧合。
  *
- * @param root 源目录
- * @param suffixes 带 `.` 的扩展名后缀列表，为空时不限制扩展名
+ * @param root - 源目录
+ * @param suffixes - 带 `.` 的扩展名后缀列表，为空时不限制扩展名
  * @returns 匹配扩展名的普通文件 realpath 集合
  */
 export const collectRealFilePaths = (root: string, suffixes: readonly string[]): Set<string> => {

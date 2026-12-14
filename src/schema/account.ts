@@ -100,8 +100,8 @@ export type QQAccounts = zod.infer<typeof qqAccountsSchema>;
 /**
  * 检查 QQ 账号数据
  *
- * @param data QQ 账号数据
- * @param location 数据所在位置
+ * @param data - QQ 账号数据
+ * @param location - 数据所在位置
  * @returns 校验问题列表
  */
 export const checkQQAccounts = (data: QQAccounts, location: string): string[] => {
@@ -134,8 +134,8 @@ export type WechatAccounts = zod.infer<typeof wechatAccountsSchema>;
 /**
  * 检查微信公众号账号数据
  *
- * @param data 微信公众号账号数据
- * @param location 数据所在位置
+ * @param data - 微信公众号账号数据
+ * @param location - 数据所在位置
  * @returns 校验问题列表
  */
 export const checkWechatAccounts = (data: WechatAccounts, location: string): string[] => {
@@ -218,8 +218,8 @@ export type WechatAccountData = zod.infer<typeof wechatAccountDataSchema>;
 /**
  * 检查微信公众号账号详情数据
  *
- * @param data 微信公众号账号详情数据
- * @param location 数据所在位置
+ * @param data - 微信公众号账号详情数据
+ * @param location - 数据所在位置
  * @returns 校验问题列表
  */
 export const checkWechatAccountData = (data: WechatAccountData, location: string): string[] => {

@@ -18,8 +18,8 @@ const vueInterpolationCloseRun = /\}\}+/gu;
 /**
  * 在连续花括号之间插入 HTML 注释，拆散 Vue 插值
  *
- * @param run 连续的花括号
- * @param comment 插入的注释
+ * @param run - 连续的花括号
+ * @param comment - 插入的注释
  * @returns 拆散后的文本
  */
 const splitBraceRun = (run: string, comment: string): string =>
@@ -28,7 +28,7 @@ const splitBraceRun = (run: string, comment: string): string =>
 /**
  * 拆散文本中的所有 Vue 插值花括号
  *
- * @param value 需要处理的文本
+ * @param value - 需要处理的文本
  * @returns 处理后的文本
  */
 const splitVueBraceRuns = (value: string): string =>
@@ -65,8 +65,8 @@ const braces: Record<string, string> = {
  *
  * 在花括号后插入 HTML 注释；若已有输出以花括号结尾（可能是字面花括号或前一条改写结果），先插入注释隔开， 避免实体/反斜杠解码后两个花括号变成相邻的 `{{` / `}}`。
  *
- * @param parts 已累积的输出片段
- * @param brace 需要中和的花括号
+ * @param parts - 已累积的输出片段
+ * @param brace - 需要中和的花括号
  */
 const appendNeutralizedBrace = (parts: string[], brace: "{" | "}"): void => {
   const last = parts[parts.length - 1] ?? "";
@@ -79,7 +79,7 @@ const appendNeutralizedBrace = (parts: string[], brace: "{" | "}"): void => {
 /**
  * 解码实体 body（不含开头 `&` 与结尾 `;`）
  *
- * @param body 实体 body
+ * @param body - 实体 body
  * @returns 解码出的字符，不是已知实体则返回 `null`
  */
 const decodeEntityBody = (body: string): string | null => {
@@ -104,7 +104,7 @@ const decodeEntityBody = (body: string): string | null => {
  *
  * `unescapeAll` 会把 `\\#` 还原成 `#`，因此 `&\\#123;` 在 Markdown 解析后等价于 `&#123;`。
  *
- * @param value 输入文本
+ * @param value - 输入文本
  * @returns 还原后的文本
  */
 const unescapeMarkdownPunctuation = (value: string): string => {
@@ -137,7 +137,7 @@ const unescapeMarkdownPunctuation = (value: string): string => {
 /**
  * 解码可能夹有 Markdown 转义反斜杠的实体 body
  *
- * @param body 实体 body
+ * @param body - 实体 body
  * @returns 解码出的字符，不是已知实体则返回 `null`
  */
 const decodeEntityBodyWithEscapes = (body: string): string | null => {
@@ -161,9 +161,9 @@ const decodeEntityBodyWithEscapes = (body: string): string | null => {
 /**
  * 解码从指定位置开始的一层 HTML 实体
  *
- * @param value 输入文本
- * @param index 实体起始位置（可能位于虚拟 `&` 之后）
- * @param hasAmpersandPrefix 是否已由上一层解码出 `&`
+ * @param value - 输入文本
+ * @param index - 实体起始位置（可能位于虚拟 `&` 之后）
+ * @param hasAmpersandPrefix - 是否已由上一层解码出 `&`
  * @returns 解码出的字符与实体结束位置，若不是实体则返回 `null`
  */
 const decodeEntityAt = (
@@ -213,8 +213,8 @@ const decodeEntityAt = (
  * 例如 `&#38;#123;` 会被解码成 `&` + `#123;`，再解码成 `{`。实体可能被 Markdown、插件与浏览器多次解码， 因此沿链最多解码
  * {@link maxEntityDecodeDepth} 层，得到最终字符与实体链结束位置。
  *
- * @param value 输入文本
- * @param index `&` 起始位置
+ * @param value - 输入文本
+ * @param index - `&` 起始位置
  * @returns 最终字符与结束位置，若链条不产生花括号则返回 `null`
  */
 const decodeEntityChain = (
@@ -248,8 +248,8 @@ const decodeEntityChain = (
  * 实体解码出的反斜杠与字面反斜杠在多次解析后可能相互抵消，只检查紧邻字符仍会漏掉 `&#92;\\{`、`&#92;&#92;{`
  * 等组合。这里沿反斜杠（字面或实体形式）继续向前找，直到遇到花括号。
  *
- * @param value 输入文本
- * @param start 起始位置
+ * @param value - 输入文本
+ * @param start - 起始位置
  * @returns 花括号与其结束位置，若中间出现其他字符则返回 `null`
  */
 const findBraceAfterBackslashes = (
@@ -296,7 +296,7 @@ const findBraceAfterBackslashes = (
  * 实体在 Markdown、插件（如 `@mdit/plugin-figure` 对图片 title 的二次解析）以及 Vue 编译过程中可能被多次解码，
  * 仅按固定前缀加实体层数不足。这里沿实体链解码，只要最终字符是花括号，就把整条链改写成「花括号 + HTML 注释」， 从而任意多次解码都只会得到被注释隔开的单个花括号。
  *
- * @param value 原始 Markdown
+ * @param value - 原始 Markdown
  * @returns 不会解码出 `{{` / `}}` 的 Markdown
  */
 const neutralizeDecodedBraces = (value: string): string => {
@@ -345,7 +345,7 @@ const neutralizeDecodedBraces = (value: string): string => {
  * Markdown 渲染时奇数个反斜杠会转义花括号并去掉转义用的反斜杠，偶数个反斜杠则两两还原为字面反斜杠。 这里按 Markdown 语义把转义序列还原为「2 × floor(n / 2)
  * 个反斜杠 + 花括号」的源文本（渲染后等价于 1 个反斜杠 + 花括号）， 再统一交给 字面花括号拆分，避免 `\{\{` 在渲染后重新拼成 `{{`。
  *
- * @param value 原始 Markdown
+ * @param value - 原始 Markdown
  * @returns 花括号不再依赖 Markdown 转义语义的文本
  */
 const normalizeEscapedBraces = (value: string): string => {
@@ -381,7 +381,7 @@ const normalizeEscapedBraces = (value: string): string => {
 /**
  * 中标 Markdown 输出中的 Vue 插值，避免站点构建时被当作模板执行
  *
- * @param value 生成的 Markdown
+ * @param value - 生成的 Markdown
  * @returns 中和后的 Markdown
  */
 export const escapeVueInterpolation = (value: string): string =>

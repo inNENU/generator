@@ -10,8 +10,8 @@ import { getCurrentChangedFiles, getLastChangedFiles } from "../src/index.js";
 /**
  * 在指定目录执行 git 命令
  *
- * @param cwd 工作目录
- * @param args Git 参数列表
+ * @param cwd - 工作目录
+ * @param args - Git 参数列表
  * @returns 命令输出
  */
 const git = (cwd: string, args: string[]): string =>
@@ -49,8 +49,8 @@ const createRepo = (): TestRepo => {
 /**
  * 在临时仓库中切换工作目录执行，结束后恢复
  *
- * @param dir 临时仓库目录
- * @param fn 在该目录下执行的回调
+ * @param dir - 临时仓库目录
+ * @param fn - 在该目录下执行的回调
  * @returns 回调的返回值
  */
 const withCwd = <T>(dir: string, fn: () => T): T => {

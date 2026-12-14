@@ -47,7 +47,7 @@ export interface GetMapPageJSONOptions {
 /**
  * 将路径拆分为片段，统一分隔符并忽略空片段与 `.`
  *
- * @param filePath 待拆分的路径
+ * @param filePath - 待拆分的路径
  * @returns 路径片段
  */
 const splitPath = (filePath: string): string[] =>
@@ -63,7 +63,7 @@ const splitPath = (filePath: string): string[] =>
  *   `filePath=function/map/benbu/building/library`）；
  * - `mapFolder` 与 `filePath` 直接拼接。
  *
- * @param filePath 地图页路径
+ * @param filePath - 地图页路径
  * @returns 去重后的候选 YAML 路径
  */
 const getMapSourceCandidates = (filePath: string): string[] => {
@@ -111,8 +111,8 @@ const getMapSourceCandidates = (filePath: string): string[] => {
  *
  * 文件不存在时返回 undefined，调用方不得据此写入或抛错。
  *
- * @param filePath 地图页路径
- * @param diffFiles 变更文件列表
+ * @param filePath - 地图页路径
+ * @param diffFiles - 变更文件列表
  * @returns 存在的源 YAML 路径，未找到时为 undefined
  */
 const findMapSourcePath = (filePath: string, diffFiles: string[]): string | undefined => {
@@ -137,9 +137,9 @@ const findMapSourcePath = (filePath: string, diffFiles: string[]): string | unde
 /**
  * 处理地图页面数据
  *
- * @param data 地图页面配置
- * @param filePath 文件路径
- * @param options 处理选项
+ * @param data - 地图页面配置
+ * @param filePath - 文件路径
+ * @param options - 处理选项
  * @returns 处理后的地图页面数据
  */
 export const getMapPageJSON = (
@@ -191,9 +191,9 @@ export const getMapPageJSON = (
  *
  * 除标记点结构外，还检查其介绍页是否真实存在。
  *
- * @param marker 待处理的 Marker
- * @param folder Marker 所在的文件夹
- * @param category Marker 所属的分类
+ * @param marker - 待处理的 Marker
+ * @param folder - Marker 所在的文件夹
+ * @param category - Marker 所属的分类
  * @returns 校验问题列表
  */
 const checkMarker = (marker: MarkerConfig, folder: string, category: string): string[] => {
@@ -217,10 +217,10 @@ const checkMarker = (marker: MarkerConfig, folder: string, category: string): st
 /**
  * 处理 marker
  *
- * @param marker 待处理的 Marker
- * @param folder Marker 所在的文件夹
- * @param category Marker 所属的分类
- * @param options 处理选项
+ * @param marker - 待处理的 Marker
+ * @param folder - Marker 所在的文件夹
+ * @param category - Marker 所属的分类
+ * @param options - 处理选项
  * @returns 处理后的 marker
  */
 export const getMarkerJSON = (
@@ -249,9 +249,9 @@ export const getMarkerJSON = (
 /**
  * 处理标记点数据
  *
- * @param data 标记点配置
- * @param folder 标记点所在的文件夹
- * @param options 处理选项
+ * @param data - 标记点配置
+ * @param folder - 标记点所在的文件夹
+ * @param options - 处理选项
  * @returns 处理后的标记点数据
  */
 export const getMarkersJSON = (

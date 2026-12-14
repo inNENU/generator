@@ -36,8 +36,8 @@ export type FileMapItem = FileInfo | DirInfo;
  * - 真实文件优先于指向它的符号链接，链接目标按 realpath 去重；
  * - 已访问目录通过 realpath 记录，重复到达时直接跳过。
  *
- * @param state 遍历状态
- * @param folder 当前文件夹路径
+ * @param state - 遍历状态
+ * @param folder - 当前文件夹路径
  * @returns 文件映射列表
  */
 const getFileMapInfo = (state: TraversalState, folder: string): FileMapItem[] | null => {
@@ -96,8 +96,8 @@ const getFileMapInfo = (state: TraversalState, folder: string): FileMapItem[] | 
  * - 符号链接目录会被跳过（不递归），符号链接文件只在目标位于 `folder` 内时读取；
  * - 真实文件优先于指向它的符号链接，失效链接与越界链接会被忽略。
  *
- * @param folder 文件夹路径，相对路径基于 cwd 解析
- * @param ext 文件扩展名（不含 `.`），可传数组同时匹配多个扩展名；不传则返回所有文件
+ * @param folder - 文件夹路径，相对路径基于 cwd 解析
+ * @param ext - 文件扩展名（不含 `.`），可传数组同时匹配多个扩展名；不传则返回所有文件
  * @returns 文件映射列表
  * @throws {Error} 当解析后的路径不存在或不是目录时抛出错误
  * @internal

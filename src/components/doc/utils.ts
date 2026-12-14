@@ -3,7 +3,7 @@ import path from "node:path";
 /**
  * 取文档 URL 的路径部分（去掉查询串与 hash）
  *
- * @param url 文档地址
+ * @param url - 文档地址
  * @returns 文档路径
  */
 const getDocPathname = (url: string): string => {
@@ -19,7 +19,7 @@ const getDocPathname = (url: string): string => {
 /**
  * 取文档扩展名
  *
- * @param url 文档地址
+ * @param url - 文档地址
  * @returns 小写扩展名（不含点），无法识别时为空串
  */
 const getDocExtension = (url: string): string =>
@@ -28,7 +28,7 @@ const getDocExtension = (url: string): string =>
 /**
  * 判断文档是否可在线预览
  *
- * @param url 文档地址
+ * @param url - 文档地址
  * @returns 是否可由浏览器直接预览
  */
 export const isPreviewableDoc = (url: string): boolean =>
@@ -37,7 +37,7 @@ export const isPreviewableDoc = (url: string): boolean =>
 /**
  * 获得文档图标
  *
- * @param url 文档地址
+ * @param url - 文档地址
  * @returns 文档对应的图标名称
  */
 export const getDocIcon = (url: string): string => {
@@ -67,8 +67,8 @@ export const getDocIcon = (url: string): string => {
  *
  * 以 URL 路径部分的扩展名为准；名称已带同扩展名时不重复追加，无法识别扩展名时原样返回名称。
  *
- * @param name 文档名称
- * @param url 文档地址
+ * @param name - 文档名称
+ * @param url - 文档地址
  * @returns 带扩展名的文档显示名
  */
 export const getDocDisplayName = (name: string, url: string): string => {

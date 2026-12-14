@@ -22,7 +22,7 @@ interface DirectoryScan {
 /**
  * 获取错误原因的可读信息
  *
- * @param error 错误原因
+ * @param error - 错误原因
  * @returns 可读的错误信息
  */
 const getErrorMessage = (error: unknown): string =>
@@ -33,7 +33,7 @@ const getErrorMessage = (error: unknown): string =>
  *
  * 与旧实现保持一致，扩展名区分大小写。
  *
- * @param fileName 文件名
+ * @param fileName - 文件名
  * @returns 是否为 JSON 文件
  */
 const isJSONFile = (fileName: string): boolean => nodePath.extname(fileName) === JSON_EXTENSION;
@@ -50,9 +50,9 @@ interface SymbolicLinkResolution {
 /**
  * 解析目录项中的符号链接
  *
- * @param entryPath 符号链接路径
- * @param name 文件名
- * @param rootReal 检查目录的 realpath
+ * @param entryPath - 符号链接路径
+ * @param name - 文件名
+ * @param rootReal - 检查目录的 realpath
  * @returns 解析结果
  */
 const resolveJSONSymbolicLink = (
@@ -102,10 +102,10 @@ interface JSONCheckContext {
 /**
  * 收集符号链接目录项
  *
- * @param context 检查上下文
- * @param entryPath 符号链接路径
- * @param name 文件名
- * @param rootReal 检查目录的 realpath
+ * @param context - 检查上下文
+ * @param entryPath - 符号链接路径
+ * @param name - 文件名
+ * @param rootReal - 检查目录的 realpath
  */
 const collectJSONSymbolicLink = (
   context: JSONCheckContext,
@@ -128,7 +128,7 @@ const collectJSONSymbolicLink = (
  * 符号链接策略与文件遍历工具保持一致：不递归符号链接目录（打印告警，避免循环链接与越界）； 符号链接文件指向目录内的普通文件时按普通 JSON
  * 文件检查，失效链接或指向目录外的链接会记录为错误，不会被静默跳过。
  *
- * @param path 目录路径
+ * @param path - 目录路径
  * @throws {AggregateError} 当目录遍历、文件读取或 JSON 解析失败时抛出，`errors` 中包含去重后的具体错误
  * @internal
  */

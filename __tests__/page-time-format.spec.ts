@@ -44,8 +44,8 @@ describe("getPageJSON 时间格式化不受构建机时区影响", () => {
   /**
    * 在指定时区下执行，结束后恢复原值
    *
-   * @param timeZone 临时设置的时区
-   * @param run 待执行的函数
+   * @param timeZone - 临时设置的时区
+   * @param run - 待执行的函数
    * @returns 函数的返回值
    */
   const runWithTimeZone = <T>(timeZone: string, run: () => T): T => {

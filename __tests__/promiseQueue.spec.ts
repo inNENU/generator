@@ -190,6 +190,7 @@ describe(Queue, () => {
     );
 
     queue.clear();
+
     expect(queue.funcQueue).toStrictEqual([]);
   });
 

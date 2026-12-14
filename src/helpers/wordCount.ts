@@ -24,7 +24,7 @@ const emojiPattern = /\p{Extended_Pictographic}/u;
 /**
  * 统计内容中的 emoji 数量
  *
- * @param content 需要统计的内容
+ * @param content - 需要统计的内容
  * @returns Emoji 数量（按 grapheme 计，一个组合 emoji 算 1）
  */
 const getEmojiNumber = (content: string): number => {
@@ -38,7 +38,7 @@ const getEmojiNumber = (content: string): number => {
  *
  * 按字统计 CJK/日文假名/韩文，按词统计拉丁/西里尔等语言，emoji 按 grapheme 计 1； 链接（http(s)://、www. 与 `$img/...` 等站内别名）不计入字数。
  *
- * @param content 需要统计字数的内容
+ * @param content - 需要统计字数的内容
  * @returns 内容中的字数
  * @internal
  */
@@ -56,7 +56,7 @@ export const getWordNumber = (content: string): number => {
 /**
  * 提取 JSON 值中的文本
  *
- * @param content JSON 内容
+ * @param content - JSON 内容
  * @returns 提取的文本
  * @internal
  */
@@ -117,7 +117,7 @@ const textFieldKeys = {
 /**
  * 提取组件中计入字数的文本字段
  *
- * @param component 页面组件
+ * @param component - 页面组件
  * @returns 组件文本字段数组
  */
 const getComponentTextFields = (component: ComponentOptions): string[] => {
@@ -225,7 +225,7 @@ const getComponentTextFields = (component: ComponentOptions): string[] => {
  *
  * 只统计面向用户的文本字段（标题、描述、正文、名称、备注、地址等）， 不统计链接、图片、文件、坐标、号码、ID、样式与配置字段。
  *
- * @param component 页面组件
+ * @param component - 页面组件
  * @returns 组件文本字数
  */
 const getComponentWordNumber = (component: ComponentOptions): number =>
@@ -236,7 +236,7 @@ const getComponentWordNumber = (component: ComponentOptions): number =>
  *
  * 只统计面向用户的文本字段（页面标题、描述、摘要与正文组件中的文本）， 不统计引用来源（cite）、图片/文件链接、图标、号码、ID、样式与配置字段。
  *
- * @param page 页面配置
+ * @param page - 页面配置
  * @returns 页面字数
  * @internal
  */
@@ -261,7 +261,7 @@ export const getPageWordCount = (page: PageConfig): number => {
  *
  * 该函数会统计目录下所有 JSON 文件中的全部文本（包括链接、配置等）。 如需只统计页面正文，请使用 {@link getFolderPageWordCount}。
  *
- * @param dirPath 目录路径
+ * @param dirPath - 目录路径
  * @returns 总字数
  * @internal
  */
@@ -288,7 +288,7 @@ export const getJSONWordCount = (dirPath: string): number => {
  *
  * 只统计页面中的文本字段，不统计引用来源（cite）、图片/文件链接等，见 {@link getPageWordCount}。
  *
- * @param dirPath 目录路径
+ * @param dirPath - 目录路径
  * @returns 总字数
  * @internal
  */

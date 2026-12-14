@@ -142,8 +142,8 @@ export type MarkersData = zod.infer<typeof markersDataSchema>;
 /**
  * 检查地图页面配置
  *
- * @param config 地图页面配置
- * @param location 配置所在位置
+ * @param config - 地图页面配置
+ * @param location - 配置所在位置
  * @returns 校验问题列表
  */
 export const checkMapPageConfig = (config: MapPageConfig, location = ""): string[] => {
@@ -155,8 +155,8 @@ export const checkMapPageConfig = (config: MapPageConfig, location = ""): string
 /**
  * 检查地图页面数据
  *
- * @param data 地图页面数据
- * @param location 数据所在位置
+ * @param data - 地图页面数据
+ * @param location - 数据所在位置
  * @returns 校验问题列表
  */
 export const checkMapPageData = (data: MapPageData, location = ""): string[] => {
@@ -168,8 +168,8 @@ export const checkMapPageData = (data: MapPageData, location = ""): string[] => 
 /**
  * 检查标记点配置
  *
- * @param marker 标记点配置
- * @param location 配置所在位置
+ * @param marker - 标记点配置
+ * @param location - 配置所在位置
  * @returns 校验问题列表
  */
 export const checkMarkerConfig = (marker: MarkerConfig, location = ""): string[] => {
@@ -181,8 +181,8 @@ export const checkMarkerConfig = (marker: MarkerConfig, location = ""): string[]
 /**
  * 检查标记点配置集
  *
- * @param markers 标记点配置集
- * @param location 配置所在位置
+ * @param markers - 标记点配置集
+ * @param location - 配置所在位置
  * @returns 校验问题列表
  */
 export const checkMarkersConfig = (markers: MarkersConfig, location = ""): string[] => {
@@ -194,8 +194,8 @@ export const checkMarkersConfig = (markers: MarkersConfig, location = ""): strin
 /**
  * 检查标记点数据
  *
- * @param data 标记点数据
- * @param location 数据所在位置
+ * @param data - 标记点数据
+ * @param location - 数据所在位置
  * @returns 校验问题列表
  */
 export const checkMarkersData = (data: MarkersData, location = ""): string[] => {

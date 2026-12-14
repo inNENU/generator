@@ -10,7 +10,7 @@ export const YAML_EXTENSIONS = ["yml", "yaml"] as const;
 /**
  * 去掉路径末尾的 YAML 扩展名
  *
- * @param filePath 文件路径
+ * @param filePath - 文件路径
  * @returns 不含 `.yml` / `.yaml` 的路径
  */
 export const stripYamlExtension = (filePath: string): string => filePath.replace(/\.ya?ml$/u, "");
@@ -20,7 +20,7 @@ export const stripYamlExtension = (filePath: string): string => filePath.replace
  *
  * 依次尝试 `.yml` 与 `.yaml`，返回第一个存在的路径；两者同时存在时优先 `.yml`。
  *
- * @param basePath 不含扩展名的文件路径
+ * @param basePath - 不含扩展名的文件路径
  * @returns 实际存在的文件路径，不存在时返回 `undefined`
  */
 export const findYamlFile = (basePath: string): string | undefined =>

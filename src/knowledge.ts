@@ -33,8 +33,8 @@ export interface KnowledgeContentOptions {
  * 解析失败或不符合 `pageConfigSchema` 时输出带文件路径的错误并返回 `null`，避免单页问题中断整批转换。 解析统一走 `parseYaml`，与其它 YAML
  * 转换路径一致地应用别名数量（`maxAliases`）与展开节点上限，并把解析异常包装成带文件路径的错误； 空文件、纯注释或仅包含文档标记/指令的页面没有页面配置，按非法页面跳过。
  *
- * @param sourceFilename 页面 YAML 文件路径
- * @param displayPath 报错中展示的相对路径
+ * @param sourceFilename - 页面 YAML 文件路径
+ * @param displayPath - 报错中展示的相对路径
  * @returns 校验后的页面配置，失败时返回 null
  */
 const loadPageConfig = (sourceFilename: string, displayPath: string): PageConfig | null => {
@@ -75,9 +75,9 @@ const loadPageConfig = (sourceFilename: string, displayPath: string): PageConfig
  * 输出约定不一致，直接复用会误记/误删路径，并会在 AI 消费目录里额外留下清单文件。因此在 API 扩展出可定制的输出路径映射之前不做清理，避免引入破坏性行为。
  *
  * @default {}
- * @param sourceFolder 源文件夹
- * @param distFolder 输出文件夹
- * @param options 生成选项
+ * @param sourceFolder - 源文件夹
+ * @param distFolder - 输出文件夹
+ * @param options - 生成选项
  */
 export const generateKnowledgeContent = (
   sourceFolder: string,
@@ -135,8 +135,8 @@ export interface KnowledgeIndexItem {
 /**
  * 知识库索引排序器：比较两个索引项的先后顺序
  *
- * @param a 索引项 a
- * @param b 索引项 b
+ * @param a - 索引项 a
+ * @param b - 索引项 b
  * @returns 负数表示 a 在前，正数表示 b 在前，0 表示保持原顺序
  */
 export type KnowledgeIndexSorter = (a: KnowledgeIndexItem, b: KnowledgeIndexItem) => number;
@@ -149,7 +149,7 @@ export type KnowledgeIndexSorter = (a: KnowledgeIndexItem, b: KnowledgeIndexItem
  * 例：paths 为 `["intro", "guide", "intro/teacher"]` 时， `intro/history` 匹配 `intro`（靠前）， 而
  * `intro/teacher/xxx` 匹配更长的 `intro/teacher`（排到 `guide` 之后）。
  *
- * @param paths 路径前缀数组，按优先级从高到低排列
+ * @param paths - 路径前缀数组，按优先级从高到低排列
  * @returns 排序器
  */
 export const createKnowledgeSorter = (paths: string[]): KnowledgeIndexSorter => {
@@ -173,8 +173,8 @@ export const createKnowledgeSorter = (paths: string[]): KnowledgeIndexSorter => 
 /**
  * 索引排序：先按优先级（数字越大越靠前），再按自定义排序器（sorter 缺省时保持同优先级项的原顺序）
  *
- * @param items 索引项数组
- * @param sorter 路径排序器（可省略）
+ * @param items - 索引项数组
+ * @param sorter - 路径排序器（可省略）
  * @returns 排序后的索引项数组
  */
 const sortIndex = (
@@ -237,7 +237,7 @@ const yaml12OctalPattern = /^[-+]?0o[0-7]+$/u;
 /**
  * 给 YAML 1.2 八进制样式的字符串加引号
  *
- * @param node 待处理的节点
+ * @param node - 待处理的节点
  */
 const quoteYaml12OctalStrings = (node: unknown): void => {
   if (isMap(node)) {
@@ -266,7 +266,7 @@ const quoteYaml12OctalStrings = (node: unknown): void => {
  * 输出结构一致：顶层保持块序列，记录与记录内的数组使用 flow 风格。使用 YAML 1.1 引号策略，保证 `y`/`n`、`1:20` 等值在 js-yaml 消费方（VuePress
  * 等）中仍按字符串读取；YAML 1.2 的八进制字符串（如 `0o17`）额外强制加引号，避免 js-yaml 4/5 读成数字。
  *
- * @param index 已排序的知识索引
+ * @param index - 已排序的知识索引
  * @returns YAML 文本
  */
 const stringifyKnowledgeIndex = (index: KnowledgeIndexItem[]): string => {
@@ -306,9 +306,9 @@ const stringifyKnowledgeIndex = (index: KnowledgeIndexItem[]): string => {
  * 再调用工具按 path 取全文。
  *
  * @default {}
- * @param sourceFolder 源文件夹
- * @param distFolder 输出文件夹
- * @param options 生成选项
+ * @param sourceFolder - 源文件夹
+ * @param distFolder - 输出文件夹
+ * @param options - 生成选项
  */
 export const generateKnowledgeIndex = (
   sourceFolder: string,

@@ -39,7 +39,7 @@ export interface GetPageTextOptions {
  *
  * 多行描述逐行加 `> `，行间以空引用行（`\n>\n`）分隔，与站点管线保持一致； 空行保留为空引用行，行内首尾空白不做裁剪。
  *
- * @param desc 页面描述
+ * @param desc - 页面描述
  * @returns 引用格式的描述块（块后空行由调用方补充）
  */
 const formatDesc = (desc: string): string => {
@@ -51,9 +51,9 @@ const formatDesc = (desc: string): string => {
 /**
  * 获取页面文本
  *
- * @param page 页面数据
- * @param pagePath 页面路径
- * @param options 生成选项
+ * @param page - 页面数据
+ * @param pagePath - 页面路径
+ * @param options - 生成选项
  * @returns 页面文本
  */
 export const getPageText = (

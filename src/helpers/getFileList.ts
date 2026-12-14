@@ -27,9 +27,9 @@ export interface DirContent {
  * - 符号链接文件只在目标位于源目录内且为普通文件时读取，并按 realpath 去重；
  * - 真实文件优先于指向它的符号链接，避免链接名改变输出路径。
  *
- * @param state 遍历状态
- * @param base 源目录
- * @param dir 相对源目录的当前目录
+ * @param state - 遍历状态
+ * @param base - 源目录
+ * @param dir - 相对源目录的当前目录
  * @returns 相对于源目录的文件路径列表
  */
 const getFiles = (state: TraversalState, base: string, dir: string): string[] => {
@@ -78,9 +78,9 @@ const getFiles = (state: TraversalState, base: string, dir: string): string[] =>
  * - 符号链接目录不会被递归，符号链接文件只在目标位于 `dirPath` 内时读取，并按 realpath 去重；
  * - 失效链接、循环链接与指向目录外部的链接会被跳过。
  *
- * @param dirPath 目录路径，绝对路径直接使用，相对路径基于 cwd 解析
- * @param ext 文件扩展名（不含 `.`），可传数组同时匹配多个扩展名；不传则返回所有文件
- * @param cwd 解析相对路径时使用的工作目录，默认为 process.cwd()
+ * @param dirPath - 目录路径，绝对路径直接使用，相对路径基于 cwd 解析
+ * @param ext - 文件扩展名（不含 `.`），可传数组同时匹配多个扩展名；不传则返回所有文件
+ * @param cwd - 解析相对路径时使用的工作目录，默认为 process.cwd()
  * @returns 相对于 dirPath 的文件路径列表
  * @throws {Error} 当解析后的路径不存在或不是目录时抛出错误
  * @internal

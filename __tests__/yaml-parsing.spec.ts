@@ -28,7 +28,7 @@ const removeDir = (dir: string): void => rmSync(dir, { force: true, recursive: t
 /**
  * 列出目标文件夹中的实际输出，忽略生成清单
  *
- * @param dir 目标文件夹
+ * @param dir - 目标文件夹
  * @returns 排序后的文件名
  */
 const listOutputs = (dir: string): string[] =>
@@ -164,6 +164,7 @@ describe(checkYamlFiles, () => {
 
       expect(seen).toStrictEqual(["valid:首页"]);
       expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("空 YAML 文件已跳过"));
+
       warnSpy.mockRestore();
     } finally {
       removeDir(dir);
@@ -208,6 +209,7 @@ describe(convertYamlFilesToJson, () => {
       expect(caught).toBeInstanceOf(AggregateError);
       expect((caught as AggregateError).message).toContain("YAML 转 JSON 失败");
       expect(String((caught as AggregateError).errors[0])).toContain("broken.yml");
+
       const validContent = readFileSync(path.join(target, "valid.json"), { encoding: "utf-8" });
       const emptyContent = (): string =>
         readFileSync(path.join(target, "empty.json"), { encoding: "utf-8" });
@@ -432,6 +434,7 @@ describe("yaml strictness parity", () => {
     expect(() => parseYaml("a: &k null\n? *k\n: 1\n? null\n: 2", "alias.yml")).toThrow(
       /duplicated mapping key/u,
     );
+
     // alias 指向 map/seq 作为 key 时按 complex key 拒绝
     for (const source of ["v: &k {x: 1}\n? *k\n: 1", "v: &k [1, 2]\n? *k\n: 1"])
       expect(() => parseYaml(source, "alias.yml")).toThrow(/complex keys/u);
@@ -620,6 +623,7 @@ describe("yaml conversion output", () => {
 
       expect(existsSync(path.join(target, "empty.json"))).toBe(false);
       expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("空 YAML 文件已跳过"));
+
       warnSpy.mockRestore();
     } finally {
       rmSync(root, { recursive: true, force: true });

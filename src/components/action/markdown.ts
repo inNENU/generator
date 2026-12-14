@@ -34,7 +34,7 @@ export interface ActionMarkdownOptions {
  *
  * 围栏长度必须大于内容中最长的连续反引号，否则内容里的连续反引号会提前闭合围栏，把后续内容当作正文解析。
  *
- * @param content 代码块内容
+ * @param content - 代码块内容
  * @returns 至少三个反引号组成的围栏
  */
 const getCodeFence = (content: string): string => {
@@ -46,9 +46,9 @@ const getCodeFence = (content: string): string => {
 /**
  * 生成 action 组件 Markdown
  *
- * @param action Action 组件数据
- * @param location 组件位置
- * @param options 生成选项
+ * @param action - Action 组件数据
+ * @param location - 组件位置
+ * @param options - 生成选项
  * @returns Markdown 内容
  */
 export const getActionMarkdown = (

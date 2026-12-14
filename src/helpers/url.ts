@@ -33,7 +33,7 @@ const telPattern = /^tel:\+?[0-9][0-9\s().-]*$/iu;
  *
  * 手写线性扫描而不是正则，避免在恶意构造的重复 `@`/`?` 输入上触发灾难性回溯。
  *
- * @param normalized 已规范化的 URL
+ * @param normalized - 已规范化的 URL
  * @returns 是否为可接受的 `mailto:` 地址
  */
 const isMailtoAddress = (normalized: string): boolean => {
@@ -90,7 +90,7 @@ const namedCharacterReferences: Record<string, string> = {
 /**
  * 解码一轮 HTML 字符引用
  *
- * @param input 待解码内容
+ * @param input - 待解码内容
  * @returns 解码一轮后的内容
  */
 const decodeCharacterReferencesOnce = (input: string): string =>
@@ -122,7 +122,7 @@ const decodeCharacterReferencesOnce = (input: string): string =>
  *
  * 数字引用不限制位数、命名引用可多层嵌套，这里循环解码至稳定；超过轮次上限仍未稳定时标记为不可信， 交由调用方按不安全处理。
  *
- * @param value 待解码的 URL
+ * @param value - 待解码的 URL
  * @returns 解码后的内容及是否稳定
  */
 const decodeCharacterReferences = (value: string): DecodedCharacterReferences => {
@@ -145,7 +145,7 @@ const decodeCharacterReferences = (value: string): DecodedCharacterReferences =>
  *
  * 浏览器会忽略协议中的 ASCII 空白与控制字符，因此校验时先去除这些字符，避免 `java\tscript:` 之类绕过。
  *
- * @param value 原始 URL
+ * @param value - 原始 URL
  * @returns 用于协议判断的 URL；字符引用无法在轮次上限内解码时返回 `null`
  */
 const normalizeForValidation = (value: string): string | null => {
@@ -161,7 +161,7 @@ const normalizeForValidation = (value: string): string | null => {
  * `javascript:`、`data:`、`vbscript:`、`file:` 等其他协议，以及协议相对地址（`//evil.example`）、反斜杠、控制字符和 HTML
  * 字符引用混淆。
  *
- * @param value 待校验的 URL
+ * @param value - 待校验的 URL
  * @returns 安全 URL 及类型，危险或不合法时返回 `null`
  * @internal
  */
@@ -197,7 +197,7 @@ export const getSafeUrl = (value: string | null | undefined): SafeUrl | null => 
 /**
  * 校验并返回可安全输出的 URL
  *
- * @param value 待校验的 URL
+ * @param value - 待校验的 URL
  * @returns 安全 URL，危险或不合法时返回 `null`
  * @internal
  */

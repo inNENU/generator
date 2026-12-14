@@ -9,7 +9,7 @@ import { findYamlFile } from "./helpers/yamlPath.js";
 /**
  * 将驼峰命名字符串转换为 kebab-case
  *
- * @param str 驼峰命名的字符串
+ * @param str - 驼峰命名的字符串
  * @returns Kebab-case 命名的字符串
  */
 export const camelCase2kebabCase = (str: string): string => {
@@ -24,8 +24,8 @@ export const camelCase2kebabCase = (str: string): string => {
 /**
  * 缩进 Markdown 列表项
  *
- * @param content 需要缩进的内容
- * @param indent 缩进空格数，默认为 0
+ * @param content - 需要缩进的内容
+ * @param indent - 缩进空格数，默认为 0
  * @returns 缩进后的内容
  */
 export const indentMarkdownListItem = (content: string, indent = 0): string =>
@@ -39,7 +39,7 @@ export const indentMarkdownListItem = (content: string, indent = 0): string =>
 /**
  * 获取文件路径对应的 Markdown 路径
  *
- * @param filePath 文件路径
+ * @param filePath - 文件路径
  * @returns Markdown 路径
  */
 export const getMarkdownPath = (filePath: string): string =>
@@ -48,7 +48,7 @@ export const getMarkdownPath = (filePath: string): string =>
 /**
  * 获取文件路径对应的 HTML 路径
  *
- * @param filePath 文件路径
+ * @param filePath - 文件路径
  * @returns HTML 路径
  */
 export const getHTMLPath = (filePath: string): string =>
@@ -83,7 +83,7 @@ const encodedSeparatorPattern = /%2f|%5c/iu;
 /**
  * 解码资源路径
  *
- * @param value 待解码的路径
+ * @param value - 待解码的路径
  * @returns 解码后的路径，编码不合法时返回 `null`
  */
 const decodeAssetPath = (value: string): string | null => {
@@ -97,8 +97,8 @@ const decodeAssetPath = (value: string): string | null => {
 /**
  * 判断资源根目录是否可用
  *
- * @param root 规范化后的资源根目录
- * @param inferred 是否从链接中推断（而非调用方显式传入）
+ * @param root - 规范化后的资源根目录
+ * @param inferred - 是否从链接中推断（而非调用方显式传入）
  * @returns 资源根目录是否可用
  */
 const isValidAssetRoot = (root: string, inferred: boolean): boolean => {
@@ -131,8 +131,8 @@ const isValidAssetRoot = (root: string, inferred: boolean): boolean => {
  * POSIX 规范化；空路径、目录路径、根目录为空/空白/控制字符/`.`/`..`/盘符/UNC 路径的链接，用百分号编码的斜杠或反斜杠（`%2f`/`%5c`）、百分号编码的点段 （如
  * `%2e%2e`）以及用 `..` 逃出根目录的链接都会返回 `null`。字面量 `.`/`..` 段仍按 POSIX 规则归一，但归一后必须留在资源根目录内。
  *
- * @param link 资源链接
- * @param root 资源根目录；省略时从链接中推断（已知目录的场景可显式传入）
+ * @param link - 资源链接
+ * @param root - 资源根目录；省略时从链接中推断（已知目录的场景可显式传入）
  * @returns 解析结果，链接无效时返回 `null`
  */
 export const resolveAssetLink = (link: string, root?: string): ResolvedAssetLink | null => {
@@ -191,8 +191,8 @@ export const resolveAssetLink = (link: string, root?: string): ResolvedAssetLink
  *
  * 站内链接会按当前工作目录（cwd）解析，调用方需要先切换到资源仓库根目录。
  *
- * @param link 文件链接
- * @param location 文件所在位置
+ * @param link - 文件链接
+ * @param location - 文件所在位置
  * @returns 校验问题列表
  */
 export const checkFile = (link?: string, location = ""): string[] => {
@@ -224,7 +224,7 @@ export const checkFile = (link?: string, location = ""): string[] => {
 /**
  * 获取文件链接
  *
- * @param link 文件链接
+ * @param link - 文件链接
  * @returns 处理后的文件链接，无效时返回 null
  */
 export const getFileLink = (link?: string): string | null => {
@@ -242,8 +242,8 @@ export const getFileLink = (link?: string): string | null => {
 /**
  * 检查图标是否存在
  *
- * @param icon 图标
- * @param location 图标所在位置
+ * @param icon - 图标
+ * @param location - 图标所在位置
  * @returns 校验问题列表
  */
 export const checkIcon = (icon?: string, location = ""): string[] => {
@@ -269,7 +269,7 @@ export const checkIcon = (icon?: string, location = ""): string[] => {
 /**
  * 获取图标链接
  *
- * @param icon 图标
+ * @param icon - 图标
  * @returns 处理后的图标链接，无效时返回 null
  */
 export const getIconLink = (icon?: string): string | null => {
@@ -286,7 +286,7 @@ export const getIconLink = (icon?: string): string | null => {
 /**
  * 将文件路径解析为项目内的规范路径
  *
- * @param filePath 文件路径
+ * @param filePath - 文件路径
  * @returns 规范路径
  */
 export const resolvePath = (filePath: string): string => {
@@ -305,8 +305,8 @@ export const resolvePath = (filePath: string): string => {
 /**
  * 解析页面跳转路径
  *
- * @param targetPath 跳转路径
- * @param pageId 当前页面 ID
+ * @param targetPath - 跳转路径
+ * @param pageId - 当前页面 ID
  * @returns 解析后的路径，路径为空时返回空字符串
  */
 export const resolvePagePath = (targetPath: string | null | undefined, pageId: string): string => {
@@ -324,9 +324,9 @@ export const resolvePagePath = (targetPath: string | null | undefined, pageId: s
 /**
  * 检查页面跳转路径是否存在
  *
- * @param targetPath 跳转路径
- * @param pageId 当前页面 ID
- * @param location 路径所在位置
+ * @param targetPath - 跳转路径
+ * @param pageId - 当前页面 ID
+ * @param location - 路径所在位置
  * @returns 校验问题列表
  */
 export const checkPagePath = (
@@ -352,7 +352,7 @@ export const checkPagePath = (
 /**
  * 获取资源图标链接
  *
- * @param name 图标名称
+ * @param name - 图标名称
  * @returns 资源图标链接，使用 `config()` 中配置的 `assets` 目录，未配置时回退到 `/assets`
  */
 export const getAssetIconLink = (name: string): string =>
@@ -361,7 +361,7 @@ export const getAssetIconLink = (name: string): string =>
 /**
  * 转换样式
  *
- * @param style 样式
+ * @param style - 样式
  * @returns 转换后的样式字符串，无效时返回 null
  */
 export const convertStyle = (style?: string | Record<string, string>): string | null => {
@@ -386,7 +386,7 @@ export const convertStyle = (style?: string | Record<string, string>): string | 
  * {@link formatMarkdownDestination}，容器正文的行首语法用 {@link escapeContainerBodySyntax}。 frontmatter 标量需要
  * YAML 引号化，使用 {@link getYamlValue}（不负责 Markdown 转义）。
  *
- * @param content 需要转义的内容
+ * @param content - 需要转义的内容
  * @returns 转义后的内容
  */
 export const escapeHtml = (content: string): string =>
@@ -403,7 +403,7 @@ export const escapeHtml = (content: string): string =>
  * 这类文本会被拼进 `:::` 容器头、Markdown 标题行或 HTML 标签属性，换行会让容器 / 标题提前结束， 其后的内容因此被当成新的 Markdown 语法（例如 `header:
  * "咨询\n::: danger"` 会提前闭合容器）。生成前统一把换行替换为单个空格并去掉首尾空白。不含换行的值原样返回，避免 `header: " "` 这类既有空白标题的输出发生变化。
  *
- * @param content 行内文本
+ * @param content - 行内文本
  * @returns 单行文本
  */
 export const normalizeInlineText = (content: string): string =>
@@ -414,7 +414,7 @@ export const normalizeInlineText = (content: string): string =>
  *
  * `]` 会提前结束链接文字，`[` 可能开启嵌套链接，反斜杠则会影响转义本身的语义。 生成链接前统一转义，避免链接文字被解释成额外的 Markdown 结构。
  *
- * @param label 链接文字或图片替代文字（应已做 HTML 转义）
+ * @param label - 链接文字或图片替代文字（应已做 HTML 转义）
  * @returns 可安全写入 `[label]` / `![alt]` 的文字
  */
 export const escapeMarkdownLinkLabel = (label: string): string =>
@@ -445,7 +445,7 @@ const angleBracketDestinationPattern = /[\s()]/u;
  *
  * 其余字符保持原样，避免合法地址在产物中发生无意义变化。
  *
- * @param destination 已经过协议校验的目标地址
+ * @param destination - 已经过协议校验的目标地址
  * @returns 可安全写入 Markdown 链接的目标地址
  */
 export const formatMarkdownDestination = (destination: string): string => {
@@ -511,7 +511,7 @@ interface FenceMarker {
 /**
  * 解析行首围栏标记
  *
- * @param line 正文行
+ * @param line - 正文行
  * @returns 围栏信息，不存在时返回 `null`
  */
 const getFenceMarker = (line: string): FenceMarker | null => {
@@ -535,7 +535,7 @@ const getFenceMarker = (line: string): FenceMarker | null => {
  *
  * 按 CommonMark 规则配对：闭合围栏需与开启围栏字符相同、长度不小于开启围栏，且标记后只有空白。
  *
- * @param lines 正文各行
+ * @param lines - 正文各行
  * @returns 是否存在未闭合的围栏
  */
 const hasUnclosedFence = (lines: string[]): boolean => {
@@ -560,8 +560,8 @@ const hasUnclosedFence = (lines: string[]): boolean => {
  *
  * 默认转义容器标记、围栏代码与标题，与文本管线既有行为一致；站点管线可按需关闭标题 / 围栏转义， 以保留正常 Markdown 语义，或仅在围栏未成对时转义，避免正常代码块被拍平。
  *
- * @param text 已做 HTML 转义的正文
- * @param options 转义选项
+ * @param text - 已做 HTML 转义的正文
+ * @param options - 转义选项
  * @returns 转义后的正文
  */
 export const escapeContainerBodySyntax = (

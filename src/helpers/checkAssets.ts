@@ -11,7 +11,7 @@ import { YAML_EXTENSIONS } from "./yamlPath.js";
 /**
  * 转义正则表达式元字符
  *
- * @param value 原始字符串
+ * @param value - 原始字符串
  * @returns 可安全用于正则表达式的字符串
  */
 const escapeRegExp = (value: string): string =>
@@ -20,7 +20,7 @@ const escapeRegExp = (value: string): string =>
 /**
  * 复制忽略规则，移除会影响 `test()` 状态的 `g`/`y` 标志
  *
- * @param ignoreRules 忽略规则列表
+ * @param ignoreRules - 忽略规则列表
  * @returns 可重复安全调用 `test()` 的规则列表
  */
 const normalizeIgnoreRules = (ignoreRules: (string | RegExp)[]): (string | RegExp)[] =>
@@ -43,7 +43,7 @@ const assetReferencePathPattern = "[^\\s\"'`)\\]}>;,]*";
  *
  * 资源文件夹本身可能包含正则元字符或互为前缀（如 `img` 与 `img/sub`），因此需要转义并按长度降序排列。
  *
- * @param assetFolders 资源文件夹列表
+ * @param assetFolders - 资源文件夹列表
  * @returns 匹配完整资源引用的全局正则表达式
  */
 const createAssetReferencePattern = (assetFolders: string[]): RegExp => {
@@ -59,9 +59,9 @@ const createAssetReferencePattern = (assetFolders: string[]): RegExp => {
  *
  * YAML 解析结果只可能通过字符串承载资源引用；数组与对象需要递归遍历，其它标量直接忽略。
  *
- * @param value 解析后的 YAML 值
- * @param pattern 资源引用正则表达式
- * @param onReference 引用回调
+ * @param value - 解析后的 YAML 值
+ * @param pattern - 资源引用正则表达式
+ * @param onReference - 引用回调
  */
 const collectAssetReferences = (
   value: unknown,
@@ -95,10 +95,10 @@ const collectAssetReferences = (
  * 页面 YAML 会先用 `parseYaml` 解析，再递归遍历所有字符串值提取资源引用；这样可以避免注释、引号与 Markdown 包裹符造成的误判，
  * 同时支持一行内出现多个引用。资源引用支持携带 `?query` 与 `#hash`；页面文件同时扫描 `.yml` 与 `.yaml`。
  *
- * @param pageFolders 页面文件夹列表
- * @param assetFolders 资源文件夹列表
- * @param ignoreRules 忽略规则列表
- * @param strict 是否在存在未使用资源时抛出 `ValidationError`，默认为 `false`（仅记录日志）
+ * @param pageFolders - 页面文件夹列表
+ * @param assetFolders - 资源文件夹列表
+ * @param ignoreRules - 忽略规则列表
+ * @param strict - 是否在存在未使用资源时抛出 `ValidationError`，默认为 `false`（仅记录日志）
  * @returns 未被使用的资源路径列表
  * @throws {ValidationError} 当 `strict` 为 `true` 且存在未使用资源时抛出
  * @internal

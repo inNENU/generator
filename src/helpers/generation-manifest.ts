@@ -23,8 +23,8 @@ import { stripYamlExtension, YAML_EXTENSIONS } from "./yamlPath.js";
 /**
  * 原子写入文件：先写临时文件再 rename，避免中途失败留下半截内容
  *
- * @param filename 目标文件路径
- * @param content 文件内容
+ * @param filename - 目标文件路径
+ * @param content - 文件内容
  */
 export const writeFileAtomically = (filename: string, content: string): void => {
   const tempFilename = `${filename}.${process.pid}.tmp`;
@@ -49,7 +49,7 @@ const GENERATION_MANIFEST_VERSION = 1;
  *
  * 清单固定放在目标文件夹根目录，因此带目录分隔符的路径不视为清单。
  *
- * @param filename 文件名或相对路径
+ * @param filename - 文件名或相对路径
  * @returns 是否为生成清单
  */
 const isGenerationManifest = (filename: string): boolean =>
@@ -65,7 +65,7 @@ const isGenerationManifest = (filename: string): boolean =>
  *
  * 路径不存在（例如源文件夹刚被删除）时回退到 `resolve`，保证函数不会抛错。
  *
- * @param filePath 原始路径
+ * @param filePath - 原始路径
  * @returns 真实路径或规范化后的绝对路径
  */
 const getCanonicalPath = (filePath: string): string => {
@@ -83,8 +83,8 @@ const getCanonicalPath = (filePath: string): string => {
  *
  * 文件名带源文件夹真实路径与产物类型的哈希，保证多个源共用同一目标文件夹时各用各的清单，不会互相覆盖或按对方的清单清理。 同一个物理源经符号链接或 `/var` 别名访问时仍指向同一个清单。
  *
- * @param sourceFolder 源文件夹
- * @param manifestKey 产物类型标识（如 `.json`、`.md`、`.svg`），同时参与清单名哈希
+ * @param sourceFolder - 源文件夹
+ * @param manifestKey - 产物类型标识（如 `.json`、`.md`、`.svg`），同时参与清单名哈希
  * @returns 目标文件夹根目录下的清单文件名
  */
 const getGenerationManifestName = (sourceFolder: string, manifestKey: string): string => {
@@ -101,8 +101,8 @@ const getGenerationManifestName = (sourceFolder: string, manifestKey: string): s
  *
  * Markdown 沿用站点约定：`index.yml` 输出为 `README.md`。
  *
- * @param filePath 源 YAML 相对路径
- * @param extension 目标文件扩展名
+ * @param filePath - 源 YAML 相对路径
+ * @param extension - 目标文件扩展名
  * @returns 目标文件相对路径
  */
 export const getOutputRelativePath = (filePath: string, extension: ".json" | ".md"): string => {
@@ -118,7 +118,7 @@ export const getOutputRelativePath = (filePath: string, extension: ".json" | ".m
  *
  * 拒绝空路径、绝对路径与越出目标文件夹的路径，避免被篡改的清单把删除操作引到目标文件夹之外。
  *
- * @param filePath 清单中的原始路径
+ * @param filePath - 清单中的原始路径
  * @returns 规范化后的相对路径，不安全时返回 `undefined`
  */
 const normalizeGenerationPath = (filePath: unknown): string | undefined => {
@@ -140,8 +140,8 @@ const normalizeGenerationPath = (filePath: unknown): string | undefined => {
 /**
  * 判断路径是否严格位于文件夹内
  *
- * @param folder 文件夹
- * @param filename 文件路径
+ * @param folder - 文件夹
+ * @param filename - 文件路径
  * @returns 是否位于文件夹内
  */
 const isInsideFolder = (folder: string, filename: string): boolean => {
@@ -160,7 +160,7 @@ const isInsideFolder = (folder: string, filename: string): boolean => {
  *
  * 清单损坏或格式不符时返回 `undefined`，调用方据此按“首次运行”保守处理，不做任何删除。
  *
- * @param filename 清单文件路径
+ * @param filename - 清单文件路径
  * @returns 排序后的相对路径列表，无法读取时返回 `undefined`
  */
 const readGenerationManifest = (filename: string): string[] | undefined => {
@@ -206,8 +206,8 @@ const readGenerationManifest = (filename: string): string[] | undefined => {
  *
  * 内容排序固定，便于 diff；写入方式与输出文件一致，先写临时文件再 rename。
  *
- * @param filename 清单文件路径
- * @param files 本次生成的相对路径列表
+ * @param filename - 清单文件路径
+ * @param files - 本次生成的相对路径列表
  */
 const writeGenerationManifest = (filename: string, files: readonly string[]): void => {
   const content = `${JSON.stringify({ version: GENERATION_MANIFEST_VERSION, files }, null, 2)}\n`;
@@ -226,10 +226,10 @@ const writeGenerationManifest = (filename: string, files: readonly string[]): vo
  *
  * 使用 `Dirent`（不跟随符号链接）遍历，只统计普通文件，并跳过本次已经生成的文件。
  *
- * @param folder 当前遍历的文件夹
- * @param extension 目标文件扩展名；为 `null` 时统计所有普通文件（如无扩展名的 SVG 图标产物）
- * @param rootFolder 目标文件夹根目录
- * @param excludedFiles 本次已经生成、无需告警的相对路径
+ * @param folder - 当前遍历的文件夹
+ * @param extension - 目标文件扩展名；为 `null` 时统计所有普通文件（如无扩展名的 SVG 图标产物）
+ * @param rootFolder - 目标文件夹根目录
+ * @param excludedFiles - 本次已经生成、无需告警的相对路径
  * @returns 是否存在本次未生成的输出文件
  */
 const hasOutputFiles = (
@@ -266,8 +266,8 @@ const hasOutputFiles = (
  *
  * 只要存在无法读取或格式无效的其它清单，就无法确认它保护了哪些路径，调用方必须放弃本次清理； 否则可能删掉另一个源仍在生成的文件。
  *
- * @param targetFolder 目标文件夹
- * @param ownManifestName 当前管线的清单文件名
+ * @param targetFolder - 目标文件夹
+ * @param ownManifestName - 当前管线的清单文件名
  * @returns 其它清单记录的文件集合，以及是否存在无法读取的其它清单
  */
 const getProtectedOutputPaths = (
@@ -302,9 +302,9 @@ const getProtectedOutputPaths = (
  *
  * 只删除目标文件夹内的普通文件：符号链接、目录一律跳过；删除前再用 `realpath` 确认解析后的真实路径仍在目标文件夹内，防止通过符号链接删到目标文件夹之外。
  *
- * @param targetFolder 目标文件夹（绝对路径）
- * @param targetRealFolder 目标文件夹的真实路径
- * @param filePath 清单中的相对路径
+ * @param targetFolder - 目标文件夹（绝对路径）
+ * @param targetRealFolder - 目标文件夹的真实路径
+ * @param filePath - 清单中的相对路径
  */
 const removeStaleOutputFile = (
   targetFolder: string,
@@ -353,10 +353,10 @@ const removeStaleOutputFile = (
  *
  * 清单只记录真实存在的普通文件；符号链接、目录以及解析后越出目标文件夹的路径都不会进入清单。
  *
- * @param targetRoot 目标文件夹（绝对路径）
- * @param targetRealRoot 目标文件夹的真实路径
- * @param extension 目标文件扩展名；为 `null` 时不按扩展名过滤（如无扩展名的 SVG 图标产物）
- * @param generatedFiles 本次实际生成的目标文件相对路径
+ * @param targetRoot - 目标文件夹（绝对路径）
+ * @param targetRealRoot - 目标文件夹的真实路径
+ * @param extension - 目标文件扩展名；为 `null` 时不按扩展名过滤（如无扩展名的 SVG 图标产物）
+ * @param generatedFiles - 本次实际生成的目标文件相对路径
  * @returns 可写入清单的相对路径集合
  */
 const collectGeneratedOutputs = (
@@ -410,10 +410,10 @@ interface SyncOutputOptions {
 /**
  * 同步生成清单并清理陈旧输出（通用实现）
  *
- * @param sourceFolder 源文件夹
- * @param targetFolder 目标文件夹
- * @param options 产物类型与扩展名
- * @param generatedFiles 本次实际生成的目标文件相对路径
+ * @param sourceFolder - 源文件夹
+ * @param targetFolder - 目标文件夹
+ * @param options - 产物类型与扩展名
+ * @param generatedFiles - 本次实际生成的目标文件相对路径
  */
 const syncOutputs = (
   sourceFolder: string,
@@ -464,10 +464,10 @@ const syncOutputs = (
 /**
  * 将本次生成的文件同步到清单，并删除上次生成、本次不再生成的文件
  *
- * @param sourceFolder 源文件夹
- * @param targetFolder 目标文件夹
- * @param extension 目标文件扩展名
- * @param generatedFiles 本次实际生成的目标文件相对路径
+ * @param sourceFolder - 源文件夹
+ * @param targetFolder - 目标文件夹
+ * @param extension - 目标文件扩展名
+ * @param generatedFiles - 本次实际生成的目标文件相对路径
  */
 export const syncGeneratedOutputs = (
   sourceFolder: string,
@@ -485,9 +485,9 @@ export const syncGeneratedOutputs = (
  * `syncGeneratedOutputs`；清单只记录输出文件名，删除规则与 YAML 产物一致：
  * 只删除「清单记录过、本次未生成」的普通文件，清单之外的文件不碰，首次运行与清单损坏时不做清理。
  *
- * @param sourceFolder 源文件夹
- * @param targetFolder 目标文件夹
- * @param generatedFiles 本次实际生成的目标文件名（相对目标文件夹）
+ * @param sourceFolder - 源文件夹
+ * @param targetFolder - 目标文件夹
+ * @param generatedFiles - 本次实际生成的目标文件名（相对目标文件夹）
  */
 export const syncGeneratedIconOutputs = (
   sourceFolder: string,
@@ -507,9 +507,9 @@ export const syncGeneratedIconOutputs = (
  *
  * `.yml` 与 `.yaml` 都会被当作源文件，与转换函数的读取范围保持一致。
  *
- * @param sourceFolder 源文件夹
- * @param targetFolder 目标文件夹
- * @param extension 目标文件扩展名
+ * @param sourceFolder - 源文件夹
+ * @param targetFolder - 目标文件夹
+ * @param extension - 目标文件扩展名
  * @internal
  */
 export const removeStaleOutputs = (

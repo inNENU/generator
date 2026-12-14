@@ -20,8 +20,8 @@ const createIconRecord = <T>(): Record<string, T> => Object.create(null) as Reco
  * 生成后会在目标文件夹写入生成清单（`.innenu-generated.svg.<hash>.json`），并据此删除「上次生成、本次已不存在」的图标产物，避免源图标删除后目标文件夹残留陈旧文件。清单之外的文件（手写
  * JSON、其它工具产物）永远不会被删除；首次运行（无清单）时不做清理，只写入清单。清理不会跟随符号链接，删除前还会确认文件仍在目标文件夹内。
  *
- * @param sourceFolder 源文件夹
- * @param targetFolder 目标文件夹
+ * @param sourceFolder - 源文件夹
+ * @param targetFolder - 目标文件夹
  */
 export const generateSvgIcons = (sourceFolder: string, targetFolder: string): void => {
   const fileList = getFileList(sourceFolder, "svg");

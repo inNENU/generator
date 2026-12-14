@@ -40,7 +40,7 @@ const createMarkdown = (): MarkdownInstance => {
 /**
  * 渲染并编译，返回是否包含 Vue 插值渲染函数
  *
- * @param markdown 生成的 Markdown
+ * @param markdown - 生成的 Markdown
  * @returns 是否产生插值
  */
 const hasInterpolation = (markdown: string): boolean => {
@@ -147,7 +147,7 @@ describe("@mdit/plugin-figure 对图片 title 的二次解码", () => {
   /**
    * 用真实 VuePress Markdown 与 figure 插件渲染
    *
-   * @param markdown 生成的 Markdown
+   * @param markdown - 生成的 Markdown
    * @returns 渲染后的 HTML
    */
   const renderWithFigure = (markdown: string): string => {

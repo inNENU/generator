@@ -14,7 +14,7 @@ export interface Task {
 /**
  * 校验并发数
  *
- * @param capacity 并发数
+ * @param capacity - 并发数
  */
 const assertCapacity = (capacity: number): void => {
   if (!Number.isInteger(capacity) || capacity <= 0)
@@ -30,7 +30,7 @@ const MAX_ERROR_SUMMARY_LENGTH = 200;
 /**
  * 获取错误的首行摘要
  *
- * @param error 错误原因
+ * @param error - 错误原因
  * @returns 用于 message 的简短摘要
  */
 const getErrorSummary = (error: unknown): string => {
@@ -140,9 +140,9 @@ export class Queue {
   /**
    * 添加函数
    *
-   * @param func 函数
-   * @param ctx 函数运行上下文
-   * @param args 函数参数
+   * @param func - 函数
+   * @param ctx - 函数运行上下文
+   * @param args - 函数参数
    */
   // oxlint-disable-next-line typescript/no-explicit-any, typescript/no-unnecessary-type-parameters
   add<T, Arguments extends any[]>(
@@ -172,8 +172,8 @@ export class Queue {
  *
  * 单个任务失败不会中断队列，所有任务执行结束后若存在失败会抛出 `AggregateError`。
  *
- * @param promiseList 需要执行的函数列表，每个函数都必须返回一个 Promise
- * @param capacity 允许同时并行的任务数，必须为正整数
+ * @param promiseList - 需要执行的函数列表，每个函数都必须返回一个 Promise
+ * @param capacity - 允许同时并行的任务数，必须为正整数
  * @returns 当所有函数执行完毕时返回的 Promise，包含所有函数的结果
  * @internal
  */

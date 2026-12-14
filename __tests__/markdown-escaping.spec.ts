@@ -51,6 +51,7 @@ describe("markdown text escaping", () => {
     errorSpy.mockRestore();
 
     expect(output).not.toBe("");
+
     expectEscaped(output);
   });
 
@@ -64,6 +65,7 @@ describe("markdown text escaping", () => {
     } as unknown as CardComponentOptions);
 
     expect(output).not.toBe("");
+
     expectEscaped(output);
   });
 
@@ -76,6 +78,7 @@ describe("markdown text escaping", () => {
     } as unknown as ListComponentOptions);
 
     expect(output).not.toBe("");
+
     expectEscaped(output);
   });
 
@@ -88,6 +91,7 @@ describe("markdown text escaping", () => {
     } as unknown as GridComponentOptions);
 
     expect(output).not.toBe("");
+
     expectEscaped(output);
   });
 
@@ -99,6 +103,7 @@ describe("markdown text escaping", () => {
     } as unknown as TextComponentOptions);
 
     expect(output).not.toBe("");
+
     expectEscaped(output);
   });
 
@@ -122,6 +127,7 @@ describe("markdown text escaping", () => {
     } as unknown as PhoneComponentOptions);
 
     expect(output).not.toBe("");
+
     expectEscaped(output);
   });
 
@@ -134,6 +140,7 @@ describe("markdown text escaping", () => {
     } as unknown as TableComponentOptions);
 
     expect(output).not.toBe("");
+
     expectEscaped(output);
   });
 
@@ -145,6 +152,7 @@ describe("markdown text escaping", () => {
     } as unknown as LocationComponentOptions);
 
     expect(output).not.toBe("");
+
     expectEscaped(output);
   });
 
@@ -156,6 +164,7 @@ describe("markdown text escaping", () => {
     } as unknown as DocComponentOptions);
 
     expect(output).not.toBe("");
+
     expectEscaped(output);
   });
 
@@ -167,6 +176,7 @@ describe("markdown text escaping", () => {
     } as unknown as ImageComponentOptions);
 
     expect(output).not.toBe("");
+
     expectEscaped(output);
   });
 
@@ -178,6 +188,7 @@ describe("markdown text escaping", () => {
     } as unknown as ActionComponentOptions);
 
     expect(output).not.toBe("");
+
     expectEscaped(output);
   });
 
@@ -191,6 +202,7 @@ describe("markdown text escaping", () => {
     const output = getPageText(page, "guide/about");
 
     expect(output).not.toBe("");
+
     expectEscaped(output);
   });
 });

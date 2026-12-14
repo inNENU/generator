@@ -14,8 +14,8 @@ interface WechatAccessTokenResponse {
 /**
  * 获取微信公众号 access_token
  *
- * @param appid 微信公众号 AppID
- * @param secret 微信公众号 AppSecret
+ * @param appid - 微信公众号 AppID
+ * @param secret - 微信公众号 AppSecret
  * @returns Access_token
  * @internal
  */

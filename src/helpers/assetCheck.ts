@@ -16,7 +16,7 @@ export const isAssetFileCheckEnabled = (): boolean => assetFileCheckEnabled;
  *
  * 生成流程是同步的，解析期间不会与其他流程交错，因此可以使用模块级开关；回调结束后（包括抛错） 会恢复原值，支持嵌套调用。
  *
- * @param callback 需要关闭资源文件存在性校验的同步回调
+ * @param callback - 需要关闭资源文件存在性校验的同步回调
  * @returns 回调的返回值
  */
 export const withoutAssetFileCheck = <T>(callback: () => T): T => {

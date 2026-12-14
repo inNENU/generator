@@ -41,9 +41,9 @@ const COMPONENT_TAGS = [
 /**
  * 解析 `$ref`
  *
- * @param schema 待解析的 schema
- * @param definitions 定义表
- * @param seen 已解析的引用，避免循环
+ * @param schema - 待解析的 schema
+ * @param definitions - 定义表
+ * @param seen - 已解析的引用，避免循环
  * @returns 解析后的 schema
  */
 const resolveRef = (
@@ -66,9 +66,9 @@ const resolveRef = (
 /**
  * 收集所有带 `tag` 的叶子分支
  *
- * @param schema 待遍历的 schema
- * @param definitions 定义表
- * @param seen 已解析的引用，避免循环
+ * @param schema - 待遍历的 schema
+ * @param definitions - 定义表
+ * @param seen - 已解析的引用，避免循环
  * @returns 带 `tag` 的叶子分支
  */
 const collectTagBranches = (
@@ -90,7 +90,7 @@ const collectTagBranches = (
 /**
  * 读取分支的 `tag` schema
  *
- * @param schema 分支 schema
+ * @param schema - 分支 schema
  * @returns `tag` schema
  */
 const getTagSchema = (schema: JsonSchema): JsonSchema => schema.properties?.tag as JsonSchema;

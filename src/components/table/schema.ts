@@ -35,8 +35,8 @@ export type TableComponentOptions = zod.infer<typeof tableSchema>;
 /**
  * 检查表格数据
  *
- * @param table 表格数据
- * @param location 表格所在位置
+ * @param table - 表格数据
+ * @param location - 表格所在位置
  * @returns 校验问题列表
  */
 export const checkTable = (table: TableComponentOptions, location = ""): string[] => {

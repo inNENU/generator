@@ -6,7 +6,7 @@ import { checkLocation } from "./schema.js";
 /**
  * 生成腾讯地图标记链接
  *
- * @param points 位置点信息
+ * @param points - 位置点信息
  * @returns 地图标记链接
  */
 export const getLocationMarkerUrl = (points: LocationComponentOptions["points"]): string =>

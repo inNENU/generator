@@ -18,7 +18,7 @@ const originalConfig = { ...generatorConfig };
 /**
  * 在临时资源目录中运行测试
  *
- * @param run 使用临时根目录的测试函数
+ * @param run - 使用临时根目录的测试函数
  */
 const withAssetTempRoot = (run: (root: string) => void): void => {
   const root = mkdtempSync(path.join(tmpdir(), "innenu-asset-links-"));
@@ -43,8 +43,8 @@ const withAssetTempRoot = (run: (root: string) => void): void => {
 /**
  * 读取 schema 校验失败时的错误信息
  *
- * @param schema 待校验的 schema
- * @param value 待校验的值
+ * @param schema - 待校验的 schema
+ * @param value - 待校验的值
  * @returns 错误信息列表
  */
 const getMessages = (schema: zod.ZodType, value: unknown): string[] => {
@@ -56,8 +56,8 @@ const getMessages = (schema: zod.ZodType, value: unknown): string[] => {
 /**
  * 读取 schema 校验失败后格式化给用户的文本
  *
- * @param schema 待校验的 schema
- * @param value 待校验的值
+ * @param schema - 待校验的 schema
+ * @param value - 待校验的值
  * @returns 格式化后的错误文本，校验通过时返回空字符串
  */
 const getFormattedError = (schema: zod.ZodType, value: unknown): string => {

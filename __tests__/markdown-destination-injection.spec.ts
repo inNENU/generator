@@ -14,7 +14,7 @@ const payload = "https://example.com/a) <img src=x onerror=alert(1)>";
 /**
  * 构造最小页面
  *
- * @param content 页面组件
+ * @param content - 页面组件
  * @returns 页面配置
  */
 const createPage = (content: PageConfig["content"]): PageConfig => ({ title: "注入测试", content });

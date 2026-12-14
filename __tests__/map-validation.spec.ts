@@ -26,7 +26,7 @@ const createTempFolder = (): string => {
 /**
  * 写入一个带 time 字段的最小地图页 YAML
  *
- * @param filePath YAML 文件路径
+ * @param filePath - YAML 文件路径
  */
 const writeMapPageYAML = (filePath: string): void => {
   mkdirSync(path.dirname(filePath), { recursive: true });
@@ -40,7 +40,7 @@ const writeMapPageYAML = (filePath: string): void => {
 /**
  * 执行回调并断言抛出 ValidationError
  *
- * @param callback 期望抛错的操作
+ * @param callback - 期望抛错的操作
  * @returns 捕获到的 ValidationError
  */
 const getValidationError = (callback: () => unknown): ValidationError => {

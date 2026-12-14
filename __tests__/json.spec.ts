@@ -9,7 +9,7 @@ import { checkJSON } from "../src/helpers/json.js";
 /**
  * 创建临时目录并在回调结束后清理
  *
- * @param run 在临时目录中执行的回调
+ * @param run - 在临时目录中执行的回调
  */
 const withTempRoot = async (run: (root: string) => Promise<void>): Promise<void> => {
   const root = mkdtempSync(path.join(tmpdir(), "innenu-json-"));
@@ -25,7 +25,7 @@ const withTempRoot = async (run: (root: string) => Promise<void>): Promise<void>
 /**
  * 执行 checkJSON 并返回抛出的错误
  *
- * @param directory 待检查目录
+ * @param directory - 待检查目录
  * @returns 抛出的 AggregateError
  */
 const getFailure = async (directory: string): Promise<AggregateError> => {
@@ -41,7 +41,7 @@ const getFailure = async (directory: string): Promise<AggregateError> => {
 /**
  * 获取聚合错误中的错误信息列表
  *
- * @param error 聚合错误
+ * @param error - 聚合错误
  * @returns 错误信息列表
  */
 const getMessages = (error: AggregateError): string[] =>
@@ -98,9 +98,11 @@ describe(checkJSON, () => {
       const messages = getMessages(error);
 
       expect(messages).toHaveLength(brokenFiles.length);
+
       brokenFiles.forEach((file) => {
         expect(messages.filter((message) => message.includes(file))).toHaveLength(1);
       });
+
       expect(errorSpy).toHaveBeenCalledTimes(brokenFiles.length);
     });
   });

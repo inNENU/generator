@@ -26,9 +26,9 @@ const createTempFolder = (): string => {
 /**
  * 写入页面 YAML
  *
- * @param folder 临时目录
- * @param relativePath 相对临时目录的页面路径
- * @param lines YAML 行
+ * @param folder - 临时目录
+ * @param relativePath - 相对临时目录的页面路径
+ * @param lines - YAML 行
  */
 const writePage = (folder: string, relativePath: string, lines: string[]): void => {
   const filePath = path.join(folder, relativePath);
@@ -40,7 +40,7 @@ const writePage = (folder: string, relativePath: string, lines: string[]): void 
 /**
  * 列出目录下所有文件的相对路径（统一使用 `/`，便于断言）
  *
- * @param folder 目标目录
+ * @param folder - 目标目录
  * @returns 排序后的相对文件路径
  */
 const listFiles = (folder: string): string[] =>
@@ -59,7 +59,7 @@ const listFiles = (folder: string): string[] =>
  *
  * 只在模拟稀疏检出的临时目录中写入页面，不写入对应的 `img/`、`file/` 资源。
  *
- * @param folder 临时目录
+ * @param folder - 临时目录
  */
 const writeAssetPages = (folder: string): void => {
   writePage(folder, "pages/guide/image.yml", [
@@ -89,7 +89,7 @@ const writeAssetPages = (folder: string): void => {
 /**
  * 写入真正非法的页面（缺少标题、缺少正文、字段类型错误）
  *
- * @param folder 临时目录
+ * @param folder - 临时目录
  */
 const writeInvalidPages = (folder: string): void => {
   writePage(folder, "pages/guide/empty-title.yml", [

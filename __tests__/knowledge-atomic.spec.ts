@@ -9,8 +9,8 @@ import { generateKnowledgeContent, generateKnowledgeIndex } from "../src/knowled
 /**
  * 递归收集文件夹下的所有文件
  *
- * @param folder 文件夹路径
- * @param prefix 结果中的路径前缀
+ * @param folder - 文件夹路径
+ * @param prefix - 结果中的路径前缀
  * @returns 文件相对路径列表
  */
 const listFiles = (folder: string, prefix = ""): string[] => {

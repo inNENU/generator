@@ -31,7 +31,7 @@ const readCategory = (targetFolder: string, category: string): Record<string, st
 /**
  * 在生成前后对全局对象做快照，避免修复前的原型污染改脏测试进程、影响后续用例。
  *
- * @param run 测试用例
+ * @param run - 测试用例
  */
 const withPrototypeSnapshot = (run: () => void): void => {
   const snapshot = (target: object): Set<string> => new Set(Object.getOwnPropertyNames(target));

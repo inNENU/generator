@@ -14,8 +14,8 @@ import {
 /**
  * 获取 schema 校验失败时的 issue 列表
  *
- * @param schema 待校验的 schema
- * @param value 待校验的值
+ * @param schema - 待校验的 schema
+ * @param value - 待校验的值
  * @returns Issue 列表，通过校验时为空数组
  */
 const getIssues = (schema: zod.ZodType, value: unknown): zod.core.$ZodIssue[] => {

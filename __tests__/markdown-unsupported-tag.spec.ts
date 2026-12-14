@@ -9,7 +9,7 @@ import type { ComponentOptions } from "../src/page/schema.js";
  *
  * 公共入口的 schema 会拒绝未知 tag，所以只能绕过类型系统来触发 default 分支。
  *
- * @param tag 组件 tag
+ * @param tag - 组件 tag
  * @returns 组件配置
  */
 const createUnsupportedComponent = (tag: string): ComponentOptions =>

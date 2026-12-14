@@ -15,8 +15,8 @@ export type DiscriminatedSchema<Schema extends zod.ZodType> = Schema &
  * 卡片与文本组件由多个对象 schema 组合而成（`zod.union`），本身没有 `tag` 的 判别信息。这里手动补充 `tag` 的取值，使其可以作为
  * `zod.discriminatedUnion` 的成员，同时保留原有成员 schema 与运行时校验行为。
  *
- * @param schema 组合 schema
- * @param values 该 schema 允许的 `tag` 取值
+ * @param schema - 组合 schema
+ * @param values - 该 schema 允许的 `tag` 取值
  * @returns 带判别字段值的 schema
  */
 export const withDiscriminatorValues = <Schema extends zod.ZodType>(
