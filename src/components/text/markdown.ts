@@ -14,9 +14,9 @@ import { checkText } from "./schema.js";
 /**
  * 生成单个正文段落或列表项
  *
- * @param item 段落文字
- * @param tag 文字标签
- * @param options 行首语法转义选项
+ * @param item - 段落文字
+ * @param tag - 文字标签
+ * @param options - 行首语法转义选项
  * @returns Markdown 内容
  */
 const renderTextBodyItem = (
@@ -38,7 +38,7 @@ const renderTextBodyItem = (
  *
  * 普通正文保留标题与围栏语义，只拦截可能被解析成容器的行首 `:::`； 容器正文不转义标题，围栏仅在未成对时转义，避免正常代码块被拍平。
  *
- * @param shouldUseContainer 是否输出 `:::` 容器
+ * @param shouldUseContainer - 是否输出 `:::` 容器
  * @returns 转义选项
  */
 const getTextBodyEscapeOptions = (shouldUseContainer: boolean): EscapeContainerBodySyntaxOptions =>
@@ -47,7 +47,7 @@ const getTextBodyEscapeOptions = (shouldUseContainer: boolean): EscapeContainerB
 /**
  * 生成正文组件的“查看详情”链接
  *
- * @param text 正文组件
+ * @param text - 正文组件
  * @returns Markdown 链接行，地址不安全或缺失时为空串
  */
 const getActionContent = (text: TextComponentOptions): string => {

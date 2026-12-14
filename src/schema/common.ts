@@ -20,7 +20,7 @@ export const envListSchema = zod.array(envSchema).optional().meta({
  *
  * 标题、图注等字段会被拼进 Markdown 标题行或 `:::` 容器头，换行会提前结束标题 / 容器， 因此在校验层直接拒绝；错误消息按字段的中文名本地化。
  *
- * @param label 字段的中文名，用于错误消息
+ * @param label - 字段的中文名，用于错误消息
  * @returns 单行字符串 schema
  */
 export const singleLineTextSchema = (label: string): zod.ZodString =>
@@ -82,7 +82,7 @@ export const docExtensionSchema = zod
 /**
  * 拼接扩展名分组
  *
- * @param extensions 扩展名列表
+ * @param extensions - 扩展名列表
  * @returns 可直接嵌入正则的扩展名分组（不含开头的点）
  */
 const toExtensionPattern = (extensions: readonly string[]): string =>
@@ -109,7 +109,7 @@ const internalDocsPattern = new RegExp(
 /**
  * 判断值是否为普通对象
  *
- * @param value 待判断的值
+ * @param value - 待判断的值
  * @returns 是否为普通对象
  */
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -118,7 +118,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 /**
  * 读取链接的站内资源根目录
  *
- * @param link 原始链接
+ * @param link - 原始链接
  * @returns 以 `$` 开头时返回第一段目录名，否则返回空字符串
  */
 const getAssetFolder = (link: string): string => {
@@ -134,8 +134,8 @@ const getAssetFolder = (link: string): string => {
  *
  * `zod.union` 默认只保留联合错误，会丢失内部错误；这里按分支取出更明确的提示。
  *
- * @param issue 联合类型错误
- * @param branchIndex 分支下标
+ * @param issue - 联合类型错误
+ * @param branchIndex - 分支下标
  * @returns 分支错误信息，取不到时返回 `null`
  */
 const getBranchError = (issue: unknown, branchIndex: number): string | null => {
@@ -155,9 +155,9 @@ const getBranchError = (issue: unknown, branchIndex: number): string | null => {
 /**
  * 校验站内资源是否存在
  *
- * @param link 资源链接
- * @param label 资源的中文名称
- * @param ctx Zod 校验上下文
+ * @param link - 资源链接
+ * @param label - 资源的中文名称
+ * @param ctx - Zod 校验上下文
  */
 const refineInternalAsset = (link: string, label: string, ctx: zod.RefinementCtx): void => {
   const resolved = resolveAssetLink(link);
@@ -280,9 +280,9 @@ const coordinatePattern = /^-?\d+(?:\.\d{1,6})?$/u;
 /**
  * 校验单个坐标
  *
- * @param raw 原始坐标文本
- * @param name 坐标名称
- * @param limit 绝对值上限
+ * @param raw - 原始坐标文本
+ * @param name - 坐标名称
+ * @param limit - 绝对值上限
  * @returns 合法时返回数值，否则返回错误信息
  */
 const parseCoordinate = (raw: string, name: string, limit: number): number | string => {

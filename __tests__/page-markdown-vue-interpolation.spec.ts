@@ -5,8 +5,8 @@ import { getPageMarkdown } from "../src/page/markdown.js";
 /**
  * 生成只含一个 text 组件的站点 Markdown
  *
- * @param text 正文
- * @param desc 描述
+ * @param text - 正文
+ * @param desc - 描述
  * @returns 生成的 Markdown
  */
 const renderText = (text: string, desc?: string): string =>

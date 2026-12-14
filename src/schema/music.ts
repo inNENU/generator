@@ -47,8 +47,8 @@ export type MusicList = zod.infer<typeof musicListSchema>;
 /**
  * 检查音乐列表数据
  *
- * @param data 音乐列表数据
- * @param location 数据所在位置，默认为空字符串
+ * @param data - 音乐列表数据
+ * @param location - 数据所在位置，默认为空字符串
  * @returns 音乐列表数据
  */
 export const checkMusicList = (data: MusicList, location = ""): string[] => {

@@ -5,10 +5,10 @@ import { checkPageIndexes } from "../schema/index.js";
 /**
  * 获取页面索引数据 JSON
  *
- * @param data 页面索引数据
- * @param location 数据所在位置
- * @param options 生成选项
- * @param options.check 是否进行完整性校验，为 `false` 时跳过校验
+ * @param data - 页面索引数据
+ * @param location - 数据所在位置
+ * @param options - 生成选项
+ * @param options.check - 是否进行完整性校验，为 `false` 时跳过校验
  * @returns 页面索引数据
  */
 export const getPageIndexesJSON = (

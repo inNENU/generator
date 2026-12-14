@@ -29,9 +29,9 @@ import { checkPageConfig, checkPageContent } from "./schema.js";
 /**
  * 处理页面内容
  *
- * @param content 页面内容
- * @param pagePath 页面路径
- * @param options 处理选项
+ * @param content - 页面内容
+ * @param pagePath - 页面路径
+ * @param options - 处理选项
  * @returns 处理后的页面内容
  */
 export const getPageContent = (
@@ -157,10 +157,10 @@ export interface GetPageJSONOptions extends CheckPageConfigOptions {
 /**
  * 将页面配置中的可选字段复制到页面数据 (PageData) 上
  *
- * @param pageData 页面数据
- * @param page 页面配置
- * @param author 页面作者
- * @param cite 页面引用来源
+ * @param pageData - 页面数据
+ * @param page - 页面配置
+ * @param author - 页面作者
+ * @param cite - 页面引用来源
  */
 const updateOptionalPageDataFields = (
   pageData: PageData,
@@ -203,7 +203,7 @@ const pageTimeFormatter = new Intl.DateTimeFormat("en-US", {
  *
  * 不带时区标记的 ISO 日期时间按 `Asia/Shanghai` 墙钟解析，避免解析结果随构建机器的 `process.env.TZ` 变化； 其余字符串交给 `Date` 解析。
  *
- * @param time 时间字符串
+ * @param time - 时间字符串
  * @returns 解析后的日期
  */
 const parsePageTime = (time: string): Date => {
@@ -217,7 +217,7 @@ const parsePageTime = (time: string): Date => {
 /**
  * 按 `Asia/Shanghai` 格式化日期时间
  *
- * @param date 待格式化的日期
+ * @param date - 待格式化的日期
  * @returns `YYYY 年 M 月 D 日 HH:mm:ss` 文本
  */
 const formatPageDateTime = (date: Date): string => {
@@ -239,7 +239,7 @@ const formatPageDateTime = (date: Date): string => {
  * 仅支持 `Date` 与 ISO 日期/日期时间字符串，不支持 number 时间戳。已知边界：1986–1991 年中国实行夏令时， 该期间不带时区标记的历史时间按 UTC+8 解释，可能产生
  * 1 小时偏差。
  *
- * @param time 页面时间（ISO 日期/日期时间字符串或 Date）
+ * @param time - 页面时间（ISO 日期/日期时间字符串或 Date）
  * @returns 用于展示的时间文本
  */
 const formatPageTime = (time: string | Date): string => {
@@ -262,7 +262,7 @@ const formatPageTime = (time: string | Date): string => {
  *
  * 先写入临时文件再原子替换，避免写入中途失败破坏源文件；源文件没有 `time` 字段时跳过写入并输出警告。
  *
- * @param pageYAMLPath 页面 YAML 文件路径
+ * @param pageYAMLPath - 页面 YAML 文件路径
  * @returns 更新后的时间
  */
 export const updatePageTime = (pageYAMLPath: string): Date => {
@@ -314,7 +314,7 @@ export const updatePageTime = (pageYAMLPath: string): Date => {
  *
  * 同时支持 `.yml` 与 `.yaml`；两者都不存在时返回 `.yml` 路径，供后续读取时报错。
  *
- * @param pagePath 页面路径
+ * @param pagePath - 页面路径
  * @returns 页面 YAML 文件路径
  */
 const getPageYAMLPath = (pagePath: string): string =>
@@ -324,10 +324,10 @@ const getPageYAMLPath = (pagePath: string): string =>
 /**
  * 处理页面数据
  *
- * @param page 页面数据
- * @param pagePath 页面路径
- * @param diffFiles 变更文件列表，用于判断是否需要更新 time 字段
- * @param options 处理选项
+ * @param page - 页面数据
+ * @param pagePath - 页面路径
+ * @param diffFiles - 变更文件列表，用于判断是否需要更新 time 字段
+ * @param options - 处理选项
  * @returns 处理之后的page
  */
 export const getPageJSON = (

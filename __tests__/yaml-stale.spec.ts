@@ -74,8 +74,8 @@ const createSkippingConverter = (): {
   const skipped = new Set<string>();
 
   return {
-    convert: (data, filePath) => (skipped.has(filePath) ? null : data),
-    skip: (filePath) => {
+    convert: (data, filePath): unknown => (skipped.has(filePath) ? null : data),
+    skip: (filePath): void => {
       skipped.add(filePath);
     },
   };
@@ -432,6 +432,7 @@ describe("yaml stale output cleanup", () => {
 
         try {
           convertYamlFilesToJson(source, target, (data) => data);
+
           expect(readManifest(target, ".json").files).toStrictEqual(["a.json", "z.json"]);
 
           rmSync(path.join(source, "a.yml"));
@@ -622,21 +623,25 @@ describe("yaml stale output cleanup", () => {
 
       try {
         convertYamlFilesToJson(source, target, convert);
+
         expect(readManifest(target, ".json").files).toStrictEqual(["a.json", "b.json"]);
 
         // 空 YAML 被跳过后不进入清单，上次的 b.json 会在本次按陈旧输出删除
         writeFileSync(path.join(source, "b.yml"), "# 只有注释\n");
         convertYamlFilesToJson(source, target, convert);
+
         expect(existsSync(path.join(target, "b.json"))).toBe(false);
         expect(readManifest(target, ".json").files).toStrictEqual(["a.json"]);
 
         writeFileSync(path.join(source, "b.yml"), "b: 2\n");
         convertYamlFilesToJson(source, target, convert);
+
         expect(existsSync(path.join(target, "b.json"))).toBe(true);
 
         // 转换函数返回 null 时同样跳过并清理旧输出
         skip("b");
         convertYamlFilesToJson(source, target, convert);
+
         expect(existsSync(path.join(target, "b.json"))).toBe(false);
         expect(readManifest(target, ".json").files).toStrictEqual(["a.json"]);
       } finally {

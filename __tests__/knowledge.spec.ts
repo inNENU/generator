@@ -11,7 +11,7 @@ import { checkPageContent } from "../src/page/schema.js";
 /**
  * 测试用 urlConverter：转换 notice-detail 链接（999999 除外），其他返回 null
  *
- * @param url 待转换的原始链接
+ * @param url - 待转换的原始链接
  * @returns 转换结果或 null
  */
 const testUrlConverter = (url: string): { miniapp: string; web: string } | null => {
@@ -30,7 +30,7 @@ const testUrlConverter = (url: string): { miniapp: string; web: string } | null 
 /**
  * 测试用 priorityGetter：info 含“置顶”的页面优先级为 5，其余返回 null（视为 0）
  *
- * @param item 完整索引项
+ * @param item - 完整索引项
  * @returns 优先级或 null
  */
 const markTopGetter = (item: KnowledgeIndexItem): number | null =>
@@ -39,7 +39,7 @@ const markTopGetter = (item: KnowledgeIndexItem): number | null =>
 /**
  * 测试用 priorityGetter：info 含“校园卡”的页面优先级为 10，其余为 0
  *
- * @param item 完整索引项
+ * @param item - 完整索引项
  * @returns 优先级
  */
 const markCardGetter = (item: KnowledgeIndexItem): number | null =>
@@ -48,9 +48,9 @@ const markCardGetter = (item: KnowledgeIndexItem): number | null =>
 /**
  * 测试用 priorityGetter：捕获 info 含“置顶”页面的已有优先级，其余保持不变
  *
- * @param item 完整索引项
- * @param priority 已有优先级
- * @param capture 捕获回调
+ * @param item - 完整索引项
+ * @param priority - 已有优先级
+ * @param capture - 捕获回调
  * @returns 计算后的优先级
  */
 const captureTopGetter = (
@@ -665,6 +665,7 @@ describe("knowledge 索引生成", () => {
 
         // 生成管线默认宽松（check: false），不会因缺失路径中断
         generateKnowledgeContent("./pages", "./dist", { urlConverter: testUrlConverter });
+
         expect(errorSpy).not.toHaveBeenCalled();
 
         const content = readFileSync(path.join(testDir, "dist/guide/cards.md"), {

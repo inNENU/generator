@@ -6,7 +6,7 @@ import { getYamlValue } from "../src/helpers/yaml.js";
 /**
  * 把值写成 frontmatter 后再用 YAML 解析，模拟 VuePress 的行为
  *
- * @param value 待写入的值
+ * @param value - 待写入的值
  * @returns 解析后的值
  */
 const roundTrip = (value: string): unknown => {

@@ -25,7 +25,7 @@ const DEFAULT_CONFIG: Config = {
  *
  * 使用手写循环从尾部线性扫描：`/\/+$/u` 这类正则在无匹配的恶意输入（如大量斜杠后接普通字符）上会回溯成多项式时间， 因此这里避免使用正则。
  *
- * @param value 待规范化的路径或 URL
+ * @param value - 待规范化的路径或 URL
  * @returns 去除末尾斜杠后的值
  */
 const stripTrailingSlashes = (value: string): string => {
@@ -39,7 +39,7 @@ const stripTrailingSlashes = (value: string): string => {
 /**
  * 规范化配置中的路径与 URL
  *
- * @param config 待规范化的完整配置
+ * @param config - 待规范化的完整配置
  * @returns 规范化后的配置
  */
 const normalizeConfig = (config: Config): Config => ({
@@ -73,7 +73,7 @@ export const resetConfig = (): void => {
  * 只需传入要覆盖的字段：值为 `undefined` 的字段会被忽略，未传入的字段保持当前值（初始为默认值）。 `assets`、`icon`、`mapFolder`、`pageFolder`
  * 末尾的一个或多个斜杠会被移除。
  *
- * @param nextConfig 配置项，支持部分覆盖
+ * @param nextConfig - 配置项，支持部分覆盖
  */
 export const config = (nextConfig: Partial<Config> = {}): void => {
   const next: Config = { ...generatorConfig };

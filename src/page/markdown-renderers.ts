@@ -54,7 +54,7 @@ export interface ComponentMarkdownOptions {
 /**
  * 将 URL 转换器返回值统一为双端形式
  *
- * @param converted URL 转换器返回值
+ * @param converted - URL 转换器返回值
  * @returns 双端地址，未转换时返回 `null`
  */
 const toUrlConversion = (
@@ -80,7 +80,7 @@ const toUrlConversion = (
  * 站点管线把地址放进 HTML 属性，只需做 `escapeHtml`；文本管线把地址放进 Markdown 链接目标，空格和括号会提前截断目标。 这里沿用同一套 HTML
  * 转义，并在地址含空白、括号或尖括号时用 `<...>` 包裹（CommonMark 允许尖括号目标包含这些字符）。
  *
- * @param url 原始地址
+ * @param url - 原始地址
  * @returns Markdown 链接目标
  */
 const formatMarkdownUrl = (url: string): string => {
@@ -102,8 +102,8 @@ const warnedUnsupportedTags = new Set<string>();
  * 公共入口的 schema 会拒绝未知 tag，但 schema 内新增的组件（如当前的 `footer`）或未来新增组件
  * 忘记注册渲染分支时，会被静默丢弃、产物缺内容却无人察觉。这里只补充一次性警告，仍返回空字符串， 不改变“跳过该组件”的既有行为。
  *
- * @param tag 未匹配到渲染分支的组件 tag
- * @param location 首次出现该组件的位置，便于在多页面项目里定位数据
+ * @param tag - 未匹配到渲染分支的组件 tag
+ * @param location - 首次出现该组件的位置，便于在多页面项目里定位数据
  */
 const warnUnsupportedComponentTag = (tag: string, location = ""): void => {
   if (warnedUnsupportedTags.has(tag)) return;
@@ -119,9 +119,9 @@ const warnUnsupportedComponentTag = (tag: string, location = ""): void => {
 /**
  * 生成文本管线中的段落 / 列表 Markdown
  *
- * @param component 文本组件
- * @param marker 列表标记，空字符串表示普通段落
- * @param mode 渲染模式
+ * @param component - 文本组件
+ * @param marker - 列表标记，空字符串表示普通段落
+ * @param mode - 渲染模式
  * @returns Markdown 内容
  */
 const renderTextBlock = (
@@ -155,8 +155,8 @@ const renderTextBlock = (
 /**
  * 生成知识库文本管线中的组件 Markdown
  *
- * @param component 页面组件
- * @param options 渲染选项
+ * @param component - 页面组件
+ * @param options - 渲染选项
  * @returns Markdown 内容
  */
 // oxlint-disable-next-line max-statements, max-lines-per-function, complexity
@@ -462,8 +462,8 @@ ${mail ? (mailUrl ? `- 邮箱: [${escapeMarkdownLinkLabel(escapeHtml(mail))}](${
 /**
  * 生成站点管线中的组件 Markdown
  *
- * @param component 页面组件
- * @param options 渲染选项
+ * @param component - 页面组件
+ * @param options - 渲染选项
  * @returns Markdown 内容
  */
 const renderVuePressComponentMarkdown = (
@@ -550,8 +550,8 @@ const renderVuePressComponentMarkdown = (
  * 两条页面管线共用此入口：站点管线输出 VuePress Markdown，知识库文本管线输出 便于 AI 检索的简化 Markdown。`action` 与 `table`
  * 两种组件两端产物一致， 直接在入口处分派，避免再次漂移。
  *
- * @param component 页面组件
- * @param options 渲染选项
+ * @param component - 页面组件
+ * @param options - 渲染选项
  * @returns Markdown 内容
  */
 export const renderComponentMarkdown = (

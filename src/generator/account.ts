@@ -17,7 +17,7 @@ const ACCOUNT_FETCH_TIMEOUT = 10_000;
  *
  * Node.js 在 `AbortSignal.timeout` 触发时抛出 `DOMException`，其 `name` 为 `TimeoutError`。
  *
- * @param error 捕获到的错误
+ * @param error - 捕获到的错误
  * @returns 是否为超时错误
  */
 const isTimeoutError = (error: unknown): boolean =>
@@ -28,7 +28,7 @@ const isTimeoutError = (error: unknown): boolean =>
  *
  * 只做 HTML 实体与转义序列的还原，不负责 YAML 引号；写入 YAML 前需要再经过 `formatAccountText`。
  *
- * @param text 原始文本
+ * @param text - 原始文本
  * @returns 解码后的文本
  */
 const decodeText = (text: string): string =>
@@ -54,7 +54,7 @@ const decodeText = (text: string): string =>
  *
  * 导出该辅助函数仅为便于测试，调用方仍应使用 `updateAccountFile`。
  *
- * @param text 原始文本
+ * @param text - 原始文本
  * @returns 可直接写入 YAML 的标量
  */
 export const formatAccountText = (text: string): string => getYamlValue(decodeText(text));
@@ -64,7 +64,7 @@ export const formatAccountText = (text: string): string => getYamlValue(decodeTe
  *
  * 统一处理请求超时与 HTTP 状态码，失败时抛出带 URL 的中文错误，避免把错误页面当成正常内容解析。
  *
- * @param url 账号页面地址
+ * @param url - 账号页面地址
  * @returns 页面内容
  */
 export const fetchAccountPage = async (url: string): Promise<string> => {
@@ -97,9 +97,9 @@ export const fetchAccountPage = async (url: string): Promise<string> => {
 /**
  * 获取 QQ 账号数据 JSON
  *
- * @param data QQ 账号数据
- * @param location 数据所在位置
- * @param check 是否进行完整性校验
+ * @param data - QQ 账号数据
+ * @param location - 数据所在位置
+ * @param check - 是否进行完整性校验
  * @returns QQ 账号数据
  */
 export const getQQAccountsJSON = (data: QQAccounts, location: string, check = true): QQAccounts => {
@@ -115,9 +115,9 @@ export const getQQAccountsJSON = (data: QQAccounts, location: string, check = tr
 /**
  * 获取微信公众号账号数据 JSON
  *
- * @param data 微信公众号账号数据
- * @param location 数据所在位置
- * @param check 是否进行完整性校验
+ * @param data - 微信公众号账号数据
+ * @param location - 数据所在位置
+ * @param check - 是否进行完整性校验
  * @returns 微信公众号账号数据
  */
 export const getWechatAccountsJSON = (
@@ -137,9 +137,9 @@ export const getWechatAccountsJSON = (
 /**
  * 获取微信公众号账号详情数据 JSON
  *
- * @param data 微信公众号账号详情数据
- * @param location 数据所在位置
- * @param check 是否进行完整性校验
+ * @param data - 微信公众号账号详情数据
+ * @param location - 数据所在位置
+ * @param check - 是否进行完整性校验
  * @returns 微信公众号账号详情数据
  */
 export const getWechatAccountDataJSON = (
@@ -159,8 +159,8 @@ export const getWechatAccountDataJSON = (
 /**
  * 更新单个账号文件，自动获取文章封面、标题与描述
  *
- * @param folder 文件夹
- * @param path 文件路径
+ * @param folder - 文件夹
+ * @param path - 文件路径
  */
 export const updateAccountFile = async (folder: string, path: string): Promise<void> => {
   const filePath = join(folder, path);
@@ -217,7 +217,7 @@ export const updateAccountFile = async (folder: string, path: string): Promise<v
 /**
  * 更新文件夹下的所有账号文件
  *
- * @param folder 文件夹
+ * @param folder - 文件夹
  */
 export const updateAccountFiles = async (folder: string): Promise<void> => {
   const fileList = getFileList(folder, YAML_EXTENSIONS);

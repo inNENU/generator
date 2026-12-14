@@ -15,8 +15,8 @@ interface CardLink {
 /**
  * 计算卡片可点击区域的目标地址
  *
- * @param card 卡片组件
- * @param urlConverter 站点 URL 转换器
+ * @param card - 卡片组件
+ * @param urlConverter - 站点 URL 转换器
  * @returns 安全的目标地址，危险或缺失时返回 `null`
  */
 const getCardLink = (
@@ -57,7 +57,7 @@ const getCardLink = (
 
 export const getCardMarkdown = (
   card: CardComponentOptions,
-  { location = "", urlConverter = () => null }: MarkdownOptions = {},
+  { location = "", urlConverter = (): null => null }: MarkdownOptions = {},
 ): string => {
   if (card.env && !card.env.includes("web")) return "";
 

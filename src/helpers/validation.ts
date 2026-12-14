@@ -58,7 +58,7 @@ const maxCollectedMessages = 50;
  * Zod 的 issue 在离开解析流程后不再保留 `input`，直接调用 error map 会把“实际接收 number”重算成“实际接收 undefined”。
  * 比较默认文案时忽略该片段，避免把 `invalid_type` 误判为作者自定义消息。
  *
- * @param message 待归一化的消息
+ * @param message - 待归一化的消息
  * @returns 归一化后的消息
  */
 const normalizeMessage = (message: string): string =>
@@ -69,8 +69,8 @@ const normalizeMessage = (message: string): string =>
 /**
  * 读取 error map 的文案
  *
- * @param errorMap Zod error map
- * @param issue Zod 校验问题
+ * @param errorMap - Zod error map
+ * @param issue - Zod 校验问题
  * @returns 文案，无法生成时为 `undefined`
  */
 const readErrorMessage = (
@@ -85,7 +85,7 @@ const readErrorMessage = (
 /**
  * 将 issue 映射为中文消息
  *
- * @param issue Zod 校验问题
+ * @param issue - Zod 校验问题
  * @returns 中文问题描述
  */
 const localizeIssue = (issue: ZodIssue): string =>
@@ -96,7 +96,7 @@ const localizeIssue = (issue: ZodIssue): string =>
  *
  * 依次比对通用文案、内置文案开头，以及与 en/zhCN error map 生成结果的归一化文本；三者都不匹配时认为是调用方显式给出的文案。
  *
- * @param issue Zod 校验问题
+ * @param issue - Zod 校验问题
  * @returns 是否为 zod 默认文案
  */
 const isDefaultMessage = (issue: ZodIssue): boolean => {
@@ -120,7 +120,7 @@ const isDefaultMessage = (issue: ZodIssue): boolean => {
  *
  * 作者显式给出的文案优先于 zhCN locale 生成的默认文案，例如 `.min(1, "页面标题不能为空")` 这类通过参数传入的消息。
  *
- * @param issue Zod 校验问题
+ * @param issue - Zod 校验问题
  * @returns 问题描述（不含位置）
  */
 const resolveIssueMessage = (issue: ZodIssue): string =>
@@ -129,8 +129,8 @@ const resolveIssueMessage = (issue: ZodIssue): string =>
 /**
  * 拼接错误定位
  *
- * @param message 错误消息
- * @param path 错误位置
+ * @param message - 错误消息
+ * @param path - 错误位置
  * @returns 带位置信息的消息
  */
 const withLocation = (message: string, path: readonly PropertyKey[]): string =>
@@ -147,7 +147,7 @@ interface UnionIssueMessage {
  *
  * Zod 不会为判别值不匹配提供分支错误，只给出英文的判别提示；这里转成列出合法取值的中文文案。
  *
- * @param issue 联合类型问题
+ * @param issue - 联合类型问题
  * @returns 可读描述，无法判断时退回 locale 文案
  */
 const describeUnionMismatch = (issue: zod.core.$ZodIssueInvalidUnion): string => {
@@ -167,10 +167,10 @@ const describeUnionMismatch = (issue: zod.core.$ZodIssueInvalidUnion): string =>
  *
  * 每层都会把当前 issue 的 path 追加到父级定位后，因此最终消息保留“外层位置 + 分支字段路径”（如 `0.title`）。
  *
- * @param issue 当前 issue
- * @param parentPath 父级定位
- * @param messages 收集结果
- * @param depth 当前展开深度
+ * @param issue - 当前 issue
+ * @param parentPath - 父级定位
+ * @param messages - 收集结果
+ * @param depth - 当前展开深度
  */
 const collectUnionMessages = (
   issue: ZodIssue,
@@ -213,7 +213,7 @@ const collectUnionMessages = (
  *
  * 联合类型自身带有作者文案时直接使用；否则展开各分支，作者显式给出的分支文案排在前面，相同文案与定位会去重， 超过上限时截断并注明剩余条数。
  *
- * @param issue 联合类型问题
+ * @param issue - 联合类型问题
  * @returns 中文问题描述
  */
 const formatUnionIssue = (issue: zod.core.$ZodIssueInvalidUnion): string => {
@@ -251,7 +251,7 @@ const formatUnionIssue = (issue: zod.core.$ZodIssueInvalidUnion): string => {
 /**
  * 将 zod issue 格式化为中文消息
  *
- * @param issue Zod 校验问题
+ * @param issue - Zod 校验问题
  * @returns 中文问题描述
  */
 const formatZodIssue = (issue: ZodIssue): string => {
@@ -263,7 +263,7 @@ const formatZodIssue = (issue: ZodIssue): string => {
 /**
  * 将 zod 校验错误格式化为中文文本
  *
- * @param error Zod 校验错误
+ * @param error - Zod 校验错误
  * @returns 中文错误描述
  * @internal
  */
@@ -293,8 +293,8 @@ export class ValidationError extends Error {
  *
  * 校验函数正常返回问题数组时不会走到包装逻辑；只有校验实现本身抛出异常时，才保留原始异常为 `cause`， 保证调用方在 `check` 模式下只需要处理 `ValidationError`。
  *
- * @param message 校验失败消息
- * @param validate 校验回调，发现问题时应抛出 `ValidationError`
+ * @param message - 校验失败消息
+ * @param validate - 校验回调，发现问题时应抛出 `ValidationError`
  * @internal
  */
 export const runValidation = (message: string, validate: () => void): void => {
@@ -312,9 +312,9 @@ export const runValidation = (message: string, validate: () => void): void => {
 /**
  * 输出 zod 校验错误并返回带定位的问题描述
  *
- * @param location 数据所在位置
- * @param label 错误提示
- * @param error Zod 校验错误
+ * @param location - 数据所在位置
+ * @param label - 错误提示
+ * @param error - Zod 校验错误
  * @returns 问题描述列表
  * @internal
  */

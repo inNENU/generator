@@ -15,7 +15,7 @@ interface KnowledgeIndexItem {
 /**
  * 读取生成的 JSON 知识索引
  *
- * @param distFolder 输出目录
+ * @param distFolder - 输出目录
  * @returns 索引项列表
  */
 const readIndex = (distFolder: string): KnowledgeIndexItem[] =>

@@ -6,7 +6,7 @@ import type { PageConfig } from "../src/page/schema.js";
 /**
  * 测试用 URL 转换器：把站内动作链接转换为网页地址
  *
- * @param url 待转换的链接
+ * @param url - 待转换的链接
  * @returns 转换后的地址，非站内链接返回 null
  */
 const convertSiteLink = (url: string): string | null => {

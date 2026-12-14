@@ -10,7 +10,7 @@ const ALL_ZERO_REF_PATTERN = /^0+$/u;
 /**
  * 统一以参数数组方式调用 git，避免经过 shell 解析
  *
- * @param args Git 参数列表
+ * @param args - Git 参数列表
  * @returns 命令输出
  */
 const runGit = (args: string[]): string => execFileSync("git", args, { encoding: "utf-8" });
@@ -18,7 +18,7 @@ const runGit = (args: string[]): string => execFileSync("git", args, { encoding:
 /**
  * 读取环境变量中的提交引用
  *
- * @param name 环境变量名
+ * @param name - 环境变量名
  * @returns 环境变量值；未设置或为空串时返回 null
  */
 const readEnvRef = (name: string): string | null => {
@@ -32,8 +32,8 @@ const readEnvRef = (name: string): string | null => {
 /**
  * 校验 git 提交引用，避免非法值被拼入命令
  *
- * @param ref 提交引用
- * @param name 参数名，用于错误信息
+ * @param ref - 提交引用
+ * @param name - 参数名，用于错误信息
  */
 const assertValidRef = (ref: string, name: string): void => {
   if (ref.length === 0)
@@ -85,8 +85,8 @@ export const getCurrentChangedFiles = (): string[] => {
  * - 路径按 `-z` 的 NUL 分隔原样解析，CJK、空格、制表符与换行文件名不会被转义或截断。
  * - 没有可用区间时回退到 `diff-tree HEAD`；Git 默认不输出合并提交的 combined diff，故合并提交返回空列表而不抛错。
  *
- * @param before 起始提交（可选；缺省时读取 GITHUB_EVENT_BEFORE）
- * @param after 结束提交（可选；缺省时读取 GITHUB_EVENT_AFTER）
+ * @param before - 起始提交（可选；缺省时读取 GITHUB_EVENT_BEFORE）
+ * @param after - 结束提交（可选；缺省时读取 GITHUB_EVENT_AFTER）
  * @returns 变更的文件信息，包含新增、修改和删除的文件
  * @internal
  */

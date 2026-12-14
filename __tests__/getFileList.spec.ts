@@ -25,6 +25,7 @@ describe(getFileList, () => {
     // 快照文件不在 src 下，也不应被目录遍历带入结果
     expect(files).not.toContain("__snapshots__/getFileList.spec.ts.snap");
     expect(files.some((file) => file.endsWith(".snap"))).toBe(false);
+
     for (const file of files) expect(file).not.toMatch(/^\//u);
   });
 
@@ -43,6 +44,7 @@ describe(getFileList, () => {
         expect(files).toContain("root.txt");
         expect(files).toContain("sub/nested.txt");
         expect(files).toHaveLength(2);
+
         for (const file of files) expect(file).not.toMatch(/^\//u);
       } finally {
         rmSync(dir, { recursive: true, force: true });

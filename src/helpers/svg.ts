@@ -1,7 +1,7 @@
 /**
  * SVG 转换
  *
- * @param content SVG 内容
+ * @param content - SVG 内容
  * @returns 转换后的 Data URI
  * @internal
  */
@@ -11,7 +11,7 @@ export const convertSVGToDataURI = (content: string): string =>
 /**
  * SVG 转换为 Base64 Data URI
  *
- * @param content SVG 内容
+ * @param content - SVG 内容
  * @returns 转换后的 Base64 Data URI
  * @internal
  */

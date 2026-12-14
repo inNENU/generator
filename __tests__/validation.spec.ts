@@ -115,7 +115,7 @@ describe("validation", () => {
  *
  * 调用前需先用 expect 断言解析失败，避免误用成功结果。
  *
- * @param result 解析结果
+ * @param result - 解析结果
  * @returns Zod 错误对象
  */
 const failureOf = <T>(result: zod.ZodSafeParseResult<T>): zod.ZodError<T> =>

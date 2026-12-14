@@ -44,8 +44,8 @@ const MAX_YAML_DEPTH = 100;
  * 别名会被解析为共享引用，正常的重复引用可以复用；但自引用会形成环（`JSON.stringify` 会抛错）， 嵌套别名还可能指数级展开（俗称 YAML
  * 别名炸弹）。这里在返回前做一次带上限的展开遍历。
  *
- * @param value 解析结果
- * @param filePath 文件路径，仅用于错误信息
+ * @param value - 解析结果
+ * @param filePath - 文件路径，仅用于错误信息
  */
 const assertYamlValueSafe = (value: unknown, filePath: string): void => {
   const ancestors = new Set<object>();
@@ -78,8 +78,8 @@ const MAX_SAFE_INTEGER_BIGINT = BigInt(Number.MAX_SAFE_INTEGER);
 /**
  * 对超出 JavaScript 安全整数范围的整数原文打印告警
  *
- * @param source 整数原文
- * @param filePath 文件路径，仅用于告警信息
+ * @param source - 整数原文
+ * @param filePath - 文件路径，仅用于告警信息
  */
 const warnIfUnsafeInteger = (source: string, filePath: string): void => {
   const signless = source.replaceAll("_", "").replace(/^[+-]/u, "");
@@ -113,7 +113,7 @@ const jsonExplicitIntegerPattern =
 /**
  * 解析显式 `!!int` 的整数原文
  *
- * @param source 整数原文
+ * @param source - 整数原文
  * @returns 解析后的整数
  */
 const parseIntegerSource = (source: string): number => {
@@ -138,7 +138,7 @@ const parseIntegerSource = (source: string): number => {
  * 超出 `number` 表示范围的整数/浮点会变成 `Infinity`，序列化成 JSON 时又变成 `null`；旧版 js-yaml 会把隐式溢出的数字保留为字符串，并拒绝显式
  * `!!int`/`!!float` 的溢出值。这里用有限性检查对齐该行为。
  *
- * @param value 待检查的数值
+ * @param value - 待检查的数值
  * @returns 是否为有限数值
  */
 const isFiniteNumber = (value: number): boolean => Number.isFinite(value);
@@ -149,14 +149,14 @@ const isFiniteNumber = (value: number): boolean => Number.isFinite(value);
  * 保留 `yaml` JSON schema 的整数语义（隐式只接受十进制 JSON 整数，显式 `!!int` 支持 1.2 的 0b/0o/0x）， 只额外在整数超出 JavaScript
  * 安全整数范围时打印告警，避免静默丢失精度。
  *
- * @param filePath 文件路径，仅用于告警信息
+ * @param filePath - 文件路径，仅用于告警信息
  * @returns 用于本次解析的整数标签（显式标签在前，隐式标签在后）
  */
 const createIntegerTags = (filePath: string): ScalarTag[] => [
   {
     tag: "tag:yaml.org,2002:int",
     default: false,
-    resolve: (source: string) => {
+    resolve: (source: string): number => {
       if (!jsonExplicitIntegerPattern.test(source))
         throw new Error("cannot resolve a node with !<tag:yaml.org,2002:int> explicit tag");
 
@@ -174,7 +174,7 @@ const createIntegerTags = (filePath: string): ScalarTag[] => [
     tag: "tag:yaml.org,2002:int",
     default: true,
     test: jsonImplicitIntegerPattern,
-    resolve: (source: string) => {
+    resolve: (source: string): number | string => {
       const value = Math.trunc(Number(source));
 
       // 隐式超范围整数按字符串保留（与旧版 js-yaml 一致），不打印精度告警
@@ -197,7 +197,7 @@ const jsonExplicitFloatPattern =
 /**
  * 解析显式 `!!float` 的浮点原文
  *
- * @param source 浮点原文
+ * @param source - 浮点原文
  * @returns 解析后的浮点数（`.inf`/`.nan` 与旧版 js-yaml 一样解析为 Infinity/NaN）
  */
 const parseExplicitFloatSource = (source: string): number => {
@@ -223,7 +223,7 @@ const createJsonScalarTags = (): ScalarTag[] => [
   {
     tag: "tag:yaml.org,2002:bool",
     default: false,
-    resolve: (source: string) => {
+    resolve: (source: string): boolean => {
       if (source === "true") return true;
       if (source === "false") return false;
 
@@ -239,7 +239,7 @@ const createJsonScalarTags = (): ScalarTag[] => [
   {
     tag: "tag:yaml.org,2002:null",
     default: false,
-    resolve: (source: string) => {
+    resolve: (source: string): null => {
       if (source === "" || source === "null") return null;
 
       throw new Error("cannot resolve a node with !<tag:yaml.org,2002:null> explicit tag");
@@ -254,7 +254,7 @@ const createJsonScalarTags = (): ScalarTag[] => [
   {
     tag: "tag:yaml.org,2002:float",
     default: false,
-    resolve: (source: string) => {
+    resolve: (source: string): number => {
       if (!jsonExplicitFloatPattern.test(source))
         throw new Error("cannot resolve a node with !<tag:yaml.org,2002:float> explicit tag");
 
@@ -272,7 +272,7 @@ const createJsonScalarTags = (): ScalarTag[] => [
     tag: "tag:yaml.org,2002:float",
     default: true,
     test: jsonImplicitFloatPattern,
-    resolve: (source: string) => {
+    resolve: (source: string): number | string => {
       const value = Number(source);
 
       // 隐式超范围浮点按字符串保留（与旧版 js-yaml 一致）
@@ -287,7 +287,7 @@ const createJsonScalarTags = (): ScalarTag[] => [
  * 基于 `yaml` 内置的 JSON schema，但去掉“无法解析的 plain scalar 直接报错”的兜底标签，让未匹配 JSON 标量的纯量按字符串处理，与旧版 js-yaml
  * JSON schema 行为一致。
  *
- * @param filePath 文件路径，仅用于告警信息
+ * @param filePath - 文件路径，仅用于告警信息
  * @returns 用于本次解析的 schema
  */
 const createYamlSchema = (filePath: string): Schema =>
@@ -337,7 +337,7 @@ const yamlDirectivePattern = /^%(?:YAML|TAG)\b/u;
  * 文档标记与指令按规范必须位于第 0 列，缩进的 `...` 属于普通标量；但旧版 js-yaml 会把流起始处缩进的 `---` 当作文档开始标记，这里仅在首行与之保持一致。缩进的 `%foo`
  * 也不再被误判为空文档。
  *
- * @param content YAML 内容
+ * @param content - YAML 内容
  * @returns 是否包含实际标量内容
  */
 const hasYamlDocument = (content: string): boolean => {
@@ -361,7 +361,7 @@ const hasYamlDocument = (content: string): boolean => {
  *
  * 旧版 js-yaml 会把首行缩进的 `---` 当作文档开始标记，而 `yaml` 会把它当作普通标量。这里仅在首行命中缩进标记时把该行前导空白去掉，保持旧版语义。
  *
- * @param content YAML 内容
+ * @param content - YAML 内容
  * @returns 归一化后的 YAML 内容
  */
 const normalizeStreamStartMarker = (content: string): string => {
@@ -393,8 +393,8 @@ const JSON_SCHEMA_SCALAR_TAGS = new Set([
  * 旧版 js-yaml 支持标量别名作为 key，但会拒绝指向 map/seq 的别名 key（complex key）。`yaml` 默认把别名 key 保留为 Alias 节点，这里先解析成
  * 目标节点，让标签、null key 与重复 key 检查都能看到真实值。
  *
- * @param key Key 节点
- * @param document 所属文档
+ * @param key - Key 节点
+ * @param document - 所属文档
  * @returns 解析后的节点（非别名原样返回）
  */
 const resolveKeyNode = (key: unknown, document: Document): unknown => {
@@ -413,8 +413,8 @@ const resolveKeyNode = (key: unknown, document: Document): unknown => {
  * `yaml` 在 `schema: "json"` 下仍会解析 `!!timestamp`、`!!binary`、`!!set`、`!!omap` 等内置标签，而旧版 js-yaml 的
  * `JSON_SCHEMA` 会以 “unknown tag” 拒绝；这里递归检查 AST 节点标签，保持旧行为的严格度。
  *
- * @param node 待检查的节点
- * @param document 所属文档，用于解析别名 key
+ * @param node - 待检查的节点
+ * @param document - 所属文档，用于解析别名 key
  */
 const assertJsonSchemaTags = (node: unknown, document: Document): void => {
   if (isAlias(node)) return;
@@ -458,8 +458,8 @@ const assertJsonSchemaTags = (node: unknown, document: Document): void => {
  * 旧版 js-yaml 会拒绝重复 key（`1` 与 `"1"`、`true` 与 `"true"` 视为同一个 key）；`yaml` 的同类检查是 O(n²) 的，这里关闭后按字符串化
  * key 做线性检查，保持旧语义。
  *
- * @param node 待检查的节点
- * @param document 所属文档，用于解析别名 key
+ * @param node - 待检查的节点
+ * @param document - 所属文档，用于解析别名 key
  */
 const assertUniqueMapKeys = (node: unknown, document: Document): void => {
   if (isAlias(node)) return;
@@ -492,7 +492,7 @@ const assertUniqueMapKeys = (node: unknown, document: Document): void => {
  * `yaml` 的 `maxAliasCount` 按「单个 anchor 的引用次数 × 展开规模」计数，与旧版 js-yaml 的「别名节点总数」口径不同；这里先按旧口径统计一次， 保证超过
  * 100 个别名节点的输入仍会被拒绝。
  *
- * @param node 待统计的节点
+ * @param node - 待统计的节点
  * @returns 别名节点总数
  */
 const countAliasNodes = (node: unknown): number => {
@@ -523,8 +523,8 @@ const countAliasNodes = (node: unknown): number => {
  * 与 js-yaml 的 `maxDepth` 对齐：按源码里的 map/seq 嵌套计数，不跟随 alias（alias 链不算深度，另由别名数量上限约束）。 在
  * `toJS`/对象转换前用迭代遍历完成，避免极深输入在递归转换时爆栈。
  *
- * @param node 文档根节点
- * @param filePath 文件路径（用于错误消息）
+ * @param node - 文档根节点
+ * @param filePath - 文件路径（用于错误消息）
  */
 const assertYamlNestingDepth = (node: unknown, filePath: string): void => {
   const stack: { node: unknown; depth: number }[] = [{ node, depth: 0 }];
@@ -555,7 +555,7 @@ const assertYamlNestingDepth = (node: unknown, filePath: string): void => {
  * 旧版 js-yaml 把 mapping 转成普通对象，并把 `null` 键序列化为 `"null"`；`yaml` 默认的 `toJS` 会把 null 键变成空串。这里保留 null
  * 的原始值， 再按旧规则字符串化。使用 memo 保留别名共享引用与循环引用，供后续安全检查识别。
  *
- * @param value `toJS({ mapAsMap: true })` 的结果
+ * @param value - `toJS({ mapAsMap: true })` 的结果
  * @returns 普通对象/数组结构
  */
 const convertYamlValue = (value: unknown): unknown => {
@@ -605,8 +605,8 @@ const convertYamlValue = (value: unknown): unknown => {
  * 空文件、仅包含注释、或仅包含文档标记/指令时返回 `undefined`；解析失败时抛出带文件路径的中文错误，便于定位批量转换中的具体文件。 未加引号的整数超出 JavaScript
  * 安全整数范围时会打印告警：解析结果仍是 `number`，但可能已丢失精度，需要保留原始值时请加引号按字符串处理。
  *
- * @param content YAML 内容
- * @param filePath 文件路径，仅用于错误与告警信息
+ * @param content - YAML 内容
+ * @param filePath - 文件路径，仅用于错误与告警信息
  * @returns 解析结果，无标量文档为 `undefined`
  * @internal
  */
@@ -700,7 +700,7 @@ export const parseYaml = <T = unknown>(content: string, filePath = ""): T | unde
 /**
  * 获取 YAML 值
  *
- * @param content 内容
+ * @param content - 内容
  * @returns 处理后的 YAML 值
  * @internal
  */
@@ -729,9 +729,9 @@ export const getYamlValue = (content: string): string => {
  * 基于 `yaml` 的 CST 源 token 编辑：解析出源 token → 定位顶层 key → 只替换目标标量的 token → 再把原 token 重新拼接。与整份
  * `Document.toString()` 不同，长标量不会被重新折行，flow 集合也不会被改写。
  *
- * @param content 原始 YAML 文本
- * @param key 顶层 key
- * @param value 新的标量内容（按标量内容写入，不是 YAML 源文本；不会被当作已引号化的片段）
+ * @param content - 原始 YAML 文本
+ * @param key - 顶层 key
+ * @param value - 新的标量内容（按标量内容写入，不是 YAML 源文本；不会被当作已引号化的片段）
  * @returns 更新后的文本；根不是 map、顶层不存在该 key、`key:` 后没有值、或目标不是标量（alias/flow 集合/嵌套 map）时返回 `null`
  * @throws {Error} YAML 无法解析时抛出
  */
@@ -782,9 +782,9 @@ export const updateYamlScalar = (content: string, key: string, value: string): s
  *
  * `.yml` 与 `.yaml` 都可能被转换，例如同一目录下的 `a.yml` 与 `a.yaml` 会写出同一个 `a.json`。 这里在写入前统一检查，避免后写入的文件静默覆盖前一个。
  *
- * @param fileList 源文件相对路径列表
- * @param extension 目标文件扩展名
- * @param format 目标格式名称，仅用于错误信息
+ * @param fileList - 源文件相对路径列表
+ * @param extension - 目标文件扩展名
+ * @param format - 目标格式名称，仅用于错误信息
  * @throws {Error} 当两个源文件映射到同一目标路径时抛出
  */
 const assertUniqueOutputPaths = (
@@ -811,8 +811,8 @@ const assertUniqueOutputPaths = (
 /**
  * 检查源文件夹下的所有 YAML 文件
  *
- * @param sourceFolder 源文件夹
- * @param checker 检查函数，接收解析后的数据与文件路径
+ * @param sourceFolder - 源文件夹
+ * @param checker - 检查函数，接收解析后的数据与文件路径
  * @internal
  */
 // oxlint-disable-next-line typescript/no-unnecessary-type-parameters
@@ -844,10 +844,10 @@ export const checkYamlFiles = <T = unknown>(
  * 本次实际写出的文件会记入目标文件夹的生成清单，下一次运行据此清理源文件已删除的旧输出。 空 YAML 与转换函数返回 `null`/`undefined`
  * 的文件会被跳过且不写入清单：如果该文件上次生成过输出， 下一次运行会把它按陈旧输出删除（旧实现会永久保留）。
  *
- * @param sourceFolder 源文件夹
- * @param targetFolder 目标文件夹，默认为源文件夹
- * @param convertFunction 转换函数，接收解析后的数据与文件路径，返回转换后的值；返回 `null`/`undefined` 时跳过该文件
- * @param processFunction 内容处理函数，在解析前对 YAML 内容进行预处理
+ * @param sourceFolder - 源文件夹
+ * @param targetFolder - 目标文件夹，默认为源文件夹
+ * @param convertFunction - 转换函数，接收解析后的数据与文件路径，返回转换后的值；返回 `null`/`undefined` 时跳过该文件
+ * @param processFunction - 内容处理函数，在解析前对 YAML 内容进行预处理
  * @internal
  */
 export const convertYamlFilesToJson = <T = unknown, Value = T>(
@@ -909,9 +909,9 @@ export const convertYamlFilesToJson = <T = unknown, Value = T>(
  *
  * 空 YAML 文件仍会被跳过且不写入生成清单；如果该文件上次生成过 Markdown，下一次运行会把它按陈旧输出删除。
  *
- * @param sourceFolder 源文件夹
- * @param convertFunction 转换函数，接收解析后的数据与文件路径，返回 Markdown 内容
- * @param targetFolder 目标文件夹，默认为源文件夹
+ * @param sourceFolder - 源文件夹
+ * @param convertFunction - 转换函数，接收解析后的数据与文件路径，返回 Markdown 内容
+ * @param targetFolder - 目标文件夹，默认为源文件夹
  * @internal
  */
 // oxlint-disable-next-line typescript/no-unnecessary-type-parameters
@@ -982,8 +982,8 @@ export type YamlMapItem<Value> = YamlInfo<Value> | YamlDirInfo<Value>;
  *
  * 与其它 YAML 辅助函数一致，空文档（空文件、纯注释、仅文档标记/指令）会被跳过并打印中文告警，而不是抛错中断整个映射；空目录仍会保留。
  *
- * @param sourceFolder 源文件夹
- * @param convertFunction 转换函数，接收解析后的数据与文件路径，返回转换后的值
+ * @param sourceFolder - 源文件夹
+ * @param convertFunction - 转换函数，接收解析后的数据与文件路径，返回转换后的值
  * @returns YAML 映射列表
  * @internal
  */

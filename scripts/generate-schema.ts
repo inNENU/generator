@@ -36,9 +36,9 @@ const cleanSchemaDir = (): void => {
 /**
  * 生成 JSON Schema 文件
  *
- * @param schema Zod 模式对象
- * @param filename 输出文件名
- * @param title JSON Schema 标题（可选）
+ * @param schema - Zod 模式对象
+ * @param filename - 输出文件名
+ * @param title - JSON Schema 标题（可选）
  */
 const generateJsonSchema = (schema: ZodType, filename: string, title?: string): void => {
   try {

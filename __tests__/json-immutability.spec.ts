@@ -23,7 +23,7 @@ import { getPageText } from "../src/page/text.js";
 /**
  * 递归冻结对象，任何写入都会在严格模式下抛出异常
  *
- * @param value 需要冻结的值
+ * @param value - 需要冻结的值
  * @returns 冻结后的值
  */
 const deepFreeze = <T>(value: T): T => {
@@ -43,8 +43,8 @@ const deepFreeze = <T>(value: T): T => {
  *
  * 会冻结原始数据、连续生成两次并比对结果与原始快照
  *
- * @param fixture 测试数据
- * @param run 生成函数
+ * @param fixture - 测试数据
+ * @param run - 生成函数
  * @returns 第一次生成的结果
  */
 const expectPure = <T, R>(fixture: T, run: (value: T) => R): R => {

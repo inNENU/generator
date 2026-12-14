@@ -43,8 +43,8 @@ export type PageIndexes = zod.infer<typeof pageIndexesSchema>;
 /**
  * 检查页面索引数据
  *
- * @param data 页面索引数据
- * @param location 数据所在位置
+ * @param data - 页面索引数据
+ * @param location - 数据所在位置
  * @returns 校验问题列表
  */
 export const checkPageIndexes = (data: PageIndexes, location: string): string[] => {

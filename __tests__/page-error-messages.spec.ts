@@ -15,7 +15,7 @@ const createPage = (page: Partial<PageConfig>): PageConfig =>
 /**
  * 捕获同步异常，未抛出时直接让测试失败
  *
- * @param fn 待执行的回调
+ * @param fn - 待执行的回调
  * @returns 捕获到的异常
  */
 const capture = (fn: () => unknown): Error => {
@@ -26,6 +26,20 @@ const capture = (fn: () => unknown): Error => {
   }
 
   throw new Error("expected an error to be thrown");
+};
+
+/**
+ * 断言异常为 `ValidationError`，并把类型收窄给后续断言使用
+ *
+ * @param err - 捕获到的异常
+ * @returns 收窄为 `ValidationError` 的异常
+ */
+const asValidationError = (err: Error): ValidationError => {
+  expect(err).toBeInstanceOf(ValidationError);
+
+  if (!(err instanceof ValidationError)) throw new TypeError("expected a ValidationError");
+
+  return err;
 };
 
 const pipelines = [
@@ -104,11 +118,11 @@ describe.each(pipelines)("$name 错误文案", ({ run }) => {
 
     try {
       const err = capture(() => run(createPage({ title: "长".repeat(31) }), true));
+      const validationError = asValidationError(err);
 
-      expect(err).toBeInstanceOf(ValidationError);
       expect(err.message).toContain(`${location} 页面配置校验失败`);
       expect(err.message).not.toContain("页面内容校验失败");
-      expect((err as ValidationError).issues.length).toBeGreaterThan(0);
+      expect(validationError.issues.length).toBeGreaterThan(0);
     } finally {
       errorSpy.mockRestore();
     }

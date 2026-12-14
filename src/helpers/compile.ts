@@ -9,7 +9,7 @@ const compiledCache = new WeakMap<object, unknown>();
  * 解析性能相比标准解析器提升数倍到数十倍（官方基准 object/union 3–9x，本项目巨型 union 实测 ~70–90x）。编译副本用法与原 schema
  * 完全一致（parse/safeParse/类型/错误均不变）， 可直接替换使用。失败路径不加速（编译只是成功路径的 fast-path，非法输入回退标准解析器）。
  *
- * @param schema 需编译的 Zod schema
+ * @param schema - 需编译的 Zod schema
  * @returns 编译副本（类型与原 schema 一致）
  * @internal
  */

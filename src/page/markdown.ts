@@ -32,7 +32,7 @@ export interface PageMarkdownOptions extends MarkdownOptions {
  * - 存在来源但全部非法：不输出 `cite`，也不输出 `isOriginal`（页面并非原创，只是来源无法安全展示）；
  * - 存在合法来源：只输出合法来源，不输出 `isOriginal`。
  *
- * @param page 页面数据
+ * @param page - 页面数据
  * @returns 含首尾 `---` 的 frontmatter 内容
  */
 const buildFrontmatter = (page: PageConfig): string => {
@@ -95,8 +95,8 @@ isOriginal: true
 /**
  * 生成页面 Markdown
  *
- * @param page 页面数据
- * @param options 生成选项
+ * @param page - 页面数据
+ * @param options - 生成选项
  * @returns Markdown 内容
  */
 export const getPageMarkdown = (page: PageConfig, options: PageMarkdownOptions = {}): string => {

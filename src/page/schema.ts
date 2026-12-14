@@ -84,9 +84,9 @@ export const pageContentSchema = zod.array(componentSchema).min(1, "页面内容
  *
  * 除 zod 结构校验外，部分组件还包含路径存在性、表格列数等语义检查，必须按组件类型逐个执行。
  *
- * @param component 组件配置
- * @param location 组件所在位置
- * @param pageId 当前页面 ID
+ * @param component - 组件配置
+ * @param location - 组件所在位置
+ * @param pageId - 当前页面 ID
  * @returns 校验问题列表
  */
 const checkComponent = (
@@ -175,9 +175,9 @@ const checkComponent = (
 /**
  * 检查页面内容
  *
- * @param content 页面内容
- * @param location 内容所在位置
- * @param pageId 当前页面 ID
+ * @param content - 页面内容
+ * @param location - 内容所在位置
+ * @param pageId - 当前页面 ID
  * @returns 校验问题列表
  */
 export const checkPageContent = (
@@ -418,9 +418,9 @@ export interface CheckPageConfigOptions {
 /**
  * 检查页面配置
  *
- * @param config 页面配置
- * @param location 配置所在位置
- * @param options 检查选项
+ * @param config - 页面配置
+ * @param location - 配置所在位置
+ * @param options - 检查选项
  * @returns 校验问题列表
  */
 export const checkPageConfig = (
@@ -445,8 +445,8 @@ export const checkPageConfig = (
 /**
  * 检查页面数据
  *
- * @param data 页面数据
- * @param location 数据所在位置
+ * @param data - 页面数据
+ * @param location - 数据所在位置
  * @returns 校验问题列表
  */
 export const checkPageData = (data: PageData, location = ""): string[] => {

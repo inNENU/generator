@@ -80,7 +80,7 @@ const getClient = (): OSS => {
  * 去掉前导的 `./` 与前导的 `/`，并拒绝空 key、`.` / `..` 路径段、 空路径段、控制字符、反斜杠以及本地绝对路径、URL 等可疑输入。 返回的 key 始终是相对于
  * bucket 根目录的路径，可直接用于上传与删除。
  *
- * @param key 待规范化的对象 key
+ * @param key - 待规范化的对象 key
  * @returns 规范化后的对象 key
  * @throws {TypeError} 当 key 不是字符串时抛出
  * @throws {Error} 当 key 为空或包含非法路径段时抛出中文错误
@@ -141,7 +141,7 @@ export const normalizeObjectKey = (key: string): string => {
  *
  * 前缀始终以 `/` 结尾，避免 `assets` 误匹配 `assets-old` 这类同前缀目录。 不以 `/` 结尾的前缀会被视为目录前缀。
  *
- * @param prefix 删除前缀
+ * @param prefix - 删除前缀
  * @returns 以 `/` 结尾的规范化前缀
  * @throws {TypeError} 当前缀不是字符串时抛出
  * @throws {Error} 当前缀为空或包含非法路径段时抛出中文错误
@@ -176,7 +176,7 @@ export interface RemoveOSSFilesOptions {
  * 上传前先校验所有线上 key，存在非法 key 时不会上传任何文件。 上传使用有界并发（默认 5），单文件独立捕获错误，任一失败不影响其余文件继续上传；
  * 全部处理完后若存在失败则抛出聚合错误，避免"缺文件/失败"被整体吞掉导致 静默漏传（含本应一并上传的后续文件）。
  *
- * @param filePaths 文件路径列表，元素可以是本地路径，也可以是包含本地路径与线上路径的对象
+ * @param filePaths - 文件路径列表，元素可以是本地路径，也可以是包含本地路径与线上路径的对象
  * @throws {Error} 当线上 key 非法时抛出中文错误
  * @throws {AggregateError} 当存在上传失败时抛出，包含所有失败 key 与原始错误
  * @internal
@@ -235,8 +235,8 @@ export const uploadOSSFiles = async (
  * 删除前先校验所有 key（以及可选的前缀约束），任一 key 非法或不在允许前缀下 都会在删除任何对象之前抛错。 `deleteMulti` 单次最多支持约 1000 个对象，因此分批删除；
  * 任一失败不影响其余批次，全部处理完后若存在失败则抛出聚合错误，避免整批 被吞掉导致 OSS 残留已删除的陈旧文件。
  *
- * @param filePaths 文件路径列表
- * @param options 删除选项，可通过 `prefix` 限定只删除某个前缀下的对象
+ * @param filePaths - 文件路径列表
+ * @param options - 删除选项，可通过 `prefix` 限定只删除某个前缀下的对象
  * @throws {Error} 当 key 非法或存在不以允许前缀开头的 key 时抛出中文错误，且不会删除任何对象
  * @throws {AggregateError} 当存在删除失败时抛出，包含所有失败 key 与原始错误
  * @internal

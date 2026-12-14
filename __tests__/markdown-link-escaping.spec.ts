@@ -20,7 +20,7 @@ interface ParsedMedia {
 /**
  * 取出顶层 inline token 的子 token
  *
- * @param markdown Markdown 内容
+ * @param markdown - Markdown 内容
  * @returns Inline 子 token 列表
  */
 const getInlineTokens = (markdown: string): ReturnType<typeof md.parse>[number]["children"] =>
@@ -31,7 +31,7 @@ const getInlineTokens = (markdown: string): ReturnType<typeof md.parse>[number][
 /**
  * 解析 Markdown 中的链接与图片
  *
- * @param markdown Markdown 内容
+ * @param markdown - Markdown 内容
  * @returns 链接与图片列表
  */
 const parseMedia = (markdown: string): ParsedMedia[] => {
@@ -65,7 +65,7 @@ const parseMedia = (markdown: string): ParsedMedia[] => {
 /**
  * 取出链接 / 图片之外的正文，用于确认没有内容泄漏到链接外
  *
- * @param markdown Markdown 内容
+ * @param markdown - Markdown 内容
  * @returns 链接与图片之外的正文
  */
 const getTextOutsideMedia = (markdown: string): string => {
@@ -98,7 +98,7 @@ const renderSite = (content: PageConfig["content"]): string =>
 /**
  * 取出生成的“查看详情”行
  *
- * @param markdown Markdown 内容
+ * @param markdown - Markdown 内容
  * @returns “查看详情”行
  */
 const getActionLine = (markdown: string): string => {

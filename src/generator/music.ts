@@ -27,9 +27,9 @@ const TIMESTAMP = /\[(?<minute>\d{1,3}):(?<second>\d{2}(?:\.\d{1,3})?)\]/gu;
 /**
  * 获取音乐列表数据 JSON
  *
- * @param data 音乐列表数据
- * @param location 数据所在位置
- * @param check 是否进行完整性校验
+ * @param data - 音乐列表数据
+ * @param location - 数据所在位置
+ * @param check - 是否进行完整性校验
  * @returns 音乐列表数据
  */
 export const getMusicListJSON = (data: MusicList, location: string, check = true): MusicList => {
@@ -45,8 +45,8 @@ export const getMusicListJSON = (data: MusicList, location: string, check = true
 /**
  * 将 lrc 歌词文件转换为 JSON 文件
  *
- * @param lyricFolder 歌词文件夹
- * @param output 输出文件夹
+ * @param lyricFolder - 歌词文件夹
+ * @param output - 输出文件夹
  */
 export const generateLyrics = (lyricFolder: string, output: string): void => {
   console.log("生成歌词...");
