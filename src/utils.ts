@@ -403,11 +403,22 @@ export const escapeHtml = (content: string): string =>
  * 这类文本会被拼进 `:::` 容器头、Markdown 标题行或 HTML 标签属性，换行会让容器 / 标题提前结束， 其后的内容因此被当成新的 Markdown 语法（例如 `header:
  * "咨询\n::: danger"` 会提前闭合容器）。生成前统一把换行替换为单个空格并去掉首尾空白。不含换行的值原样返回，避免 `header: " "` 这类既有空白标题的输出发生变化。
  *
+ * 实现按换行切分后逐段 trim，避免 `\s*(?:\r\n?|\n)\s*` 这类正则在长空白串上因回溯产生多项式级耗时。
+ *
  * @param content - 行内文本
  * @returns 单行文本
  */
-export const normalizeInlineText = (content: string): string =>
-  /[\r\n]/u.test(content) ? content.replaceAll(/\s*(?:\r\n?|\n)\s*/gu, " ").trim() : content;
+export const normalizeInlineText = (content: string): string => {
+  if (!/[\r\n]/u.test(content)) return content;
+
+  // 逐段去掉两侧空白并丢弃空段：连续换行与换行两侧的空白最终只留下一个分隔空格，
+  // 而段内部的普通空白（如 "a  b"）不受影响。
+  return content
+    .split(/\r\n|[\r\n]/u)
+    .map((part) => part.trim())
+    .filter((part) => part.length > 0)
+    .join(" ");
+};
 
 /**
  * 转义 Markdown 链接文字 / 图片替代文字
