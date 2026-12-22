@@ -6,8 +6,8 @@ Repository-specific instructions for coding agents. User-level `~/.dsh/AGENTS.md
 
 `innenu-generator` is a TypeScript library that turns the inNENU content repository (YAML pages + Markdown sources) into the JSON/Markdown/plain-text artifacts consumed by the WeChat miniapp and the VuePress site.
 
-- Package manager: pnpm `12.18.0` (declared via `devEngines`)
-- Runtime: Node.js `>=22.12.0` (supported LTS lines). `devEngines` enforces only this runtime floor, not patched security releases
+- Package manager: pnpm `12.30.1` (declared via `devEngines`)
+- Runtime: Node.js `>=22.12.0` (supported LTS lines). `devEngines` requires a non-vulnerable release per line (`^22.24.0 || ^24.24.0 || ^26.15.1`)
 - Build: tsdown, ESM only, `target: "node22"`, minified with source maps
 - Tests: vitest (`__tests__/`)
 - Lint/format: oxlint + oxfmt (type-aware rules included)
