@@ -1,5 +1,8 @@
 virtualStoreType: global
 
+overrides:
+  sax: 1.8.1
+
 minimumReleaseAgeExclude:
   - "@mr-hope/*"
   - "@oxfmt/*"
