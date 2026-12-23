@@ -5,7 +5,7 @@ Content generator for [inNENU](https://github.com/inNENU), producing the data co
 ## Requirements
 
 - Node.js `>=22.12.0` (supported LTS lines). CI currently runs the test suite on Node 26 only, so older LTS lines are supported but not covered by CI.
-- pnpm `12.18.0` (declared through `devEngines`)
+- pnpm `12.30.1` (declared through `devEngines`)
 
 ## Installation
 
