@@ -200,7 +200,7 @@ importers:
     devDependencies:
       '@mdit/plugin-figure':
         specifier: 1.3.0
-        version: 1.3.0(markdown-it@15.2.0)
+        version: 1.3.0(markdown-it@15.2.1)
       '@mr-hope/tsconfig':
         specifier: 0.0.4
         version: 0.0.4(typescript@7.1.2)
@@ -226,8 +226,8 @@ importers:
         specifier: ^5.6.1
         version: 5.6.1
       markdown-it:
-        specifier: 15.2.0
-        version: 15.2.0
+        specifier: 15.2.1
+        version: 15.2.1
       nano-staged:
         specifier: 1.0.2
         version: 1.0.2
@@ -1419,8 +1419,8 @@ packages:
     resolution: {integrity: sha512-vUEFS8bf/dNIJm63whqq0fMbyOBtNkzyaph7AGs3TD5Mv7NHxWNw6FnG7lpHozWUVlG4gHKnZSI9ldUPDaDPHw==}
     hasBin: true
 
-  markdown-it@15.2.0:
-    resolution: {integrity: sha512-VNZbudCJJe79woBxhGjMtsUuJ3tyh+G7hG0HQRv5QpXx0CgoprqUuGsgeFPF5SjDe1IREN5OchFqx9YWVLk3NQ==}
+  markdown-it@15.2.1:
+    resolution: {integrity: sha512-PCYTS+RkUhupN3irJZ6xM2abuE0cBdG+Ppyxf+UTOd6t5m4zCS+iBcy2tkOSPmSxcpYRR7VvdIKP1HIf23GbrQ==}
     hasBin: true
 
   math-intrinsics@1.1.0:
@@ -2067,15 +2067,15 @@ snapshots:
 
   '@mdit-vue/types@3.0.2': {}
 
-  '@mdit/helper@1.2.1(markdown-it@15.2.0)':
+  '@mdit/helper@1.2.1(markdown-it@15.2.1)':
     optionalDependencies:
-      markdown-it: 15.2.0
+      markdown-it: 15.2.1
 
-  '@mdit/plugin-figure@1.3.0(markdown-it@15.2.0)':
+  '@mdit/plugin-figure@1.3.0(markdown-it@15.2.1)':
     dependencies:
-      '@mdit/helper': 1.2.1(markdown-it@15.2.0)
+      '@mdit/helper': 1.2.1(markdown-it@15.2.1)
     optionalDependencies:
-      markdown-it: 15.2.0
+      markdown-it: 15.2.1
 
   '@mr-hope/tsconfig@0.0.4(typescript@7.1.2)':
     dependencies:
@@ -2872,7 +2872,7 @@ snapshots:
       punycode.js: 2.3.1
       uc.micro: 2.1.0
 
-  markdown-it@15.2.0:
+  markdown-it@15.2.1:
     dependencies:
       argparse: 3.0.5
       entities: 8.1.0
